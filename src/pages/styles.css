@@ -4,15 +4,6 @@
     box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.233);
 }
 
-#tool-bar{
-    position: absolute;
-    left: 50%;
-    top: 2%;
-    transform: translateX(-50%);
-    width: 320px;
-    height: 70px;
-}
-
 #detail-bar{
     position: absolute;
     width: 250px;

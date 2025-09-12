@@ -1,0 +1,40 @@
+.tool-bar{
+    position: absolute;
+    left: 50%;
+    top: 2%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 60px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.tool-bar button{
+    border-radius: 50%;
+    border: none;
+    background-color: transparent;
+    height: 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.tool-icon{
+    stroke: aqua;
+    height: 20px;
+}
+
+.add-relation{
+    height: 25px;
+    transform: translateX(2px);
+}
+
+.add-node{
+    transform: translateX(1px);
+}
+
+.delete{
+    transform: translateX(2px);
+}
