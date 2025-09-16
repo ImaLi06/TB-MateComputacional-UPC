@@ -1,0 +1,66 @@
+.sectionTitle{
+    font-weight: 500;
+    font-size: 20px;
+    margin: 0 0 10px 0;
+}
+
+.nodeSection{
+    width: 200px;
+}
+.graphSection{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.answer{
+    margin: 15px 0 50px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.answer h1{
+    color: black;
+}
+
+.answer h3{
+    font-size: 16px;
+}
+
+.answer h4{
+    font-size: 12px;
+}
+
+.detailBar{
+    position: absolute;
+    width: 250px;
+    height: 540px;
+    top: 50%;
+    right: 2%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.coordinates{
+    display: flex;
+    justify-content: space-around;
+}
+
+.randomButton{
+    color: #6EB60A;
+    background-color: #CFF895;
+    border: 3px solid #B7F068;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 5px;
+}
+
+.startEnd{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
