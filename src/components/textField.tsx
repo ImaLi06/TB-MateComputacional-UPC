@@ -1,7 +1,12 @@
 import '../pages/styles.css'
 
-export default function TextField(){
+interface TextFieldProps{
+    textId: string
+}
+
+export default function TextField(props: TextFieldProps){
+    const {textId} = props;
     return(
-        <input type="text" className='textLabel'/>
+        <input type="text" className='textLabel' id={textId}/>
     )
 }
