@@ -13,6 +13,7 @@
 
 .tool-bar .s-button{
     background-color: #B9EEFF;
+    transform: scale(1.05);
 }
 
 .tool-bar button{
@@ -24,6 +25,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.3s ease; 
 }
 
 .tool-icon{     
