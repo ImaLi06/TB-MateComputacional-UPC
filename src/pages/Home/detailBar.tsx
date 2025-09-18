@@ -2,6 +2,8 @@ import '../styles.css'
 import styles from '../Home/detailBar.module.css'
 import TextField from '../../components/textField'
 import DropDown from '../../components/dropDown'
+import { useContext } from 'react'
+import { PathContext } from '../../common/contexts/pathContext'
 
 export default function DetailBar(){
     return(
@@ -38,6 +40,7 @@ function NodeDetails(){
 }
 
 function GraphDetails(){
+    const pathContext = useContext(PathContext)
     return(
         <div className={styles.graphSection}>
             <h2 className={styles.sectionTitle}>Grafo</h2>
@@ -53,7 +56,7 @@ function GraphDetails(){
             </div>
             <div className={styles.answer}>
                 <h3>Camino más corto</h3>
-                <h1>345u</h1>
+                <h1>{pathContext.path ? `${pathContext.path.lenght}u` : "Null"}</h1>
                 <h4>N° caminos: 2</h4>
             </div>
             <button className={styles.randomButton}>Generar aleatoriamente</button>

@@ -2,14 +2,19 @@ import './App.css'
 import ToolBar from './pages/Home/toolBar'
 import DetailBar from './pages/Home/detailBar'
 import { useState } from 'react';
+import type { Path } from './common/types/path';
+import { PathContext } from './common/contexts/pathContext';
 
 function App() {
-  let [tool, setTool] = useState("cursor");
+  const [tool, setTool] = useState("cursor");
+  const [path, setPath] = useState<Path|null>(null);
 
   return (
     <>
       <ToolBar sTool={tool} setTool={setTool}/>
-      <DetailBar/>
+      <PathContext value={{path, setPath}}>
+        <DetailBar/>
+      </PathContext>
     </>
   )
 }
