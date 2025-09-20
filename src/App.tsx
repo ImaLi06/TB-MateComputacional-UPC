@@ -4,6 +4,7 @@ import DetailBar from './pages/Home/detailBar'
 import { useState } from 'react';
 import type { Path } from './common/types/path';
 import { PathContext } from './common/contexts/pathContext';
+import Canvas from './pages/Home/canvas';
 
 function App() {
   const [tool, setTool] = useState("cursor");
@@ -11,6 +12,7 @@ function App() {
 
   return (
     <>
+      <Canvas/>
       <ToolBar sTool={tool} setTool={setTool}/>
       <PathContext value={{path, setPath}}>
         <DetailBar/>
