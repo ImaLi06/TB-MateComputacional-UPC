@@ -1,10 +1,26 @@
+import type { Node } from '../../common/types/node';
 import '../styles.css'
 import { useRef, useEffect } from 'react';
+import drawPlane from '../../common/utils/drawPlane';
 
-type CanvasProps = React.CanvasHTMLAttributes<HTMLCanvasElement>;
+interface CanvasProps{
+    nodeList: Node[];
+    setNodeList: (t: Node[])=>void;
+    actionclick: (
+        nodeList: Node[], 
+        setNodeList: (t: Node[])=>void,
+        x: number, 
+        y: number
+    )=>void;
+}
 
 const Canvas = (props: CanvasProps) => {
-    const canvasRef = useRef<HTMLCanvasElement | null>(null)
+    const {nodeList, setNodeList, actionclick} = props; 
+    const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+    const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+        actionclick(nodeList, setNodeList, e.pageX, e.pageY);
+    }
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -12,8 +28,6 @@ const Canvas = (props: CanvasProps) => {
 
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
-
-        
 
         context.beginPath();
         context.moveTo(0, window.innerHeight / 2 + 0.5);
@@ -28,9 +42,11 @@ const Canvas = (props: CanvasProps) => {
         context.strokeStyle = "black";
         context.lineWidth = 0.8;
         context.stroke();
-    }, []) 
 
-    return <canvas {...props} ref={canvasRef}/>;
+        drawPlane(nodeList, {zoom:1, x:0, y:0}, context);
+    }, [nodeList]) 
+
+    return <canvas ref={canvasRef} onClick={handleClick}/>;
 };
 
 function setupFullScreenCanvas(canvas: HTMLCanvasElement) {

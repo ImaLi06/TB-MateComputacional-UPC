@@ -6,35 +6,38 @@ import sAddNodeIcon from '../../assets/sAddNodeIcon.svg?react'
 import sAddRelationIcon from '../../assets/sAddRelationIcon.svg?react'
 import sCursorIcon from '../../assets/sCursorIcon.svg?react'
 import sDeleteIcon from '../../assets/sDeleteIcon.svg?react'
+import type { Tool } from '../types/tool'
+import addNode from '../utils/addNode'
+import deleteNode from '../utils/deleteNode'
 
-const tools = [
+const tools: Tool[] = [
     {
         id: 0,
         name: "cursor",
         icon: CursorIcon,
         sicon: sCursorIcon,
-        action: ()=>{}
+        onClick: ()=>{}
     },
     {
         id: 1,
         name: "add-node",
         icon: AddNodeIcon,
         sicon: sAddNodeIcon,
-        action: ()=>{}
+        onClick: addNode,
     },
     {
         id: 2,
         name: "add-relation",
         icon: AddRelationIcon,
         sicon: sAddRelationIcon,
-        action: ()=>{}
+        onClick: ()=>{}
     },
     {
         id: 3,
         name: "delete",
         icon: DeleteIcon,
         sicon: sDeleteIcon,
-        action: ()=>{}
+        onClick: deleteNode
     }
 ]
 
