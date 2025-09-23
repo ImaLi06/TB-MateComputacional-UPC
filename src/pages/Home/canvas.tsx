@@ -1,25 +1,32 @@
 import type { Node } from '../../common/types/node';
 import '../styles.css'
 import { useRef, useEffect } from 'react';
-import drawPlane from '../../common/utils/drawPlane';
+import drawPlane from '../../common/utils/canvas/drawPlane';
+import type { Plane } from '../../common/types/plane';
+import tools from '../../common/constants/tools';
 
 interface CanvasProps{
     nodeList: Node[];
     setNodeList: (t: Node[])=>void;
-    actionclick: (
-        nodeList: Node[], 
-        setNodeList: (t: Node[])=>void,
-        x: number, 
-        y: number
-    )=>void;
+    plane: Plane;
+    setPlane: (t: Plane)=>void;
+    toolInd: number
 }
 
 const Canvas = (props: CanvasProps) => {
-    const {nodeList, setNodeList, actionclick} = props; 
+    const {nodeList, setNodeList, toolInd, plane, setPlane} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const isDragging = useRef<boolean>(false)
+    const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})
 
     const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-        actionclick(nodeList, setNodeList, e.pageX, e.pageY);
+        tools[toolInd].onClick(nodeList, setNodeList, e.pageX, e.pageY);
+    }
+    const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) =>{
+        tools[toolInd].onMouseDown(isDragging, lastMouse, e)
+    }
+    const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) =>{
+        tools[toolInd].onMouseMove(isDragging, plane, setPlane, e, lastMouse)
     }
 
     useEffect(() => {
@@ -29,24 +36,21 @@ const Canvas = (props: CanvasProps) => {
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
 
-        context.beginPath();
-        context.moveTo(0, window.innerHeight / 2 + 0.5);
-        context.lineTo(window.innerWidth, window.innerHeight / 2 + 0.5);
-        context.strokeStyle = "black";
-        context.lineWidth = 0.8;
-        context.stroke();
+        drawPlane(nodeList, plane, context);
+    }, [nodeList, plane]) 
 
-        context.beginPath();
-        context.moveTo(window.innerWidth/2 + 0.5, 0);
-        context.lineTo(window.innerWidth/2 + 0.5, window.innerHeight);
-        context.strokeStyle = "black";
-        context.lineWidth = 0.8;
-        context.stroke();
+    useEffect(() => {
+        function handleMouseUp() {
+            tools[toolInd].onMouseUp(isDragging);
+        }
+        window.addEventListener("mouseup", handleMouseUp);
+        return () => window.removeEventListener("mouseup", handleMouseUp);
+    }, [toolInd]);
 
-        drawPlane(nodeList, {zoom:1, x:0, y:0}, context);
-    }, [nodeList]) 
-
-    return <canvas ref={canvasRef} onClick={handleClick}/>;
+    return <canvas ref={canvasRef} 
+    onClick={handleClick} onMouseDown={handleMouseDown}
+    onMouseMove={handleMouseMove}
+    />;
 };
 
 function setupFullScreenCanvas(canvas: HTMLCanvasElement) {

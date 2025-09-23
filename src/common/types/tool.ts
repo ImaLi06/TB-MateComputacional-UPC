@@ -1,4 +1,5 @@
 import type { Node } from "./node";
+import type { Plane } from "./plane";
 
 export interface Tool{
     id: number;
@@ -11,7 +12,19 @@ export interface Tool{
         x: number, 
         y: number
     )=>void;
-    onDrag?: (
-        
+    onMouseMove: (
+        isDraggin: React.RefObject<boolean>,
+        plane: Plane,
+        setPlane: (t: Plane)=>void,
+        e: React.MouseEvent<HTMLCanvasElement>,
+        ePos: React.RefObject<{ x: number; y: number}>
+    )=>void;
+    onMouseDown: (
+        isDraggin: React.RefObject<boolean>,
+        ePos: React.RefObject<{x: number, y: number}>,
+        e: React.MouseEvent<HTMLCanvasElement>,
+    )=>void;
+    onMouseUp: (
+        isDraggin: React.RefObject<boolean>
     )=>void;
 }
