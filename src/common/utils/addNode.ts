@@ -1,5 +1,5 @@
 import type { Node } from "../types/node";
-import transformCoor from "./transformCoor";
+import transformCoor from "./getPlaneCoord";
 
 export default function addNode(
     nodeList: Node[], 

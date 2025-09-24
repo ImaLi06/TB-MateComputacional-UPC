@@ -24,9 +24,12 @@ export function moveCamera(
 ){
     if(!isDraggin.current) return;
 
-    const dx = e.pageX - ePos.current.x;
+    const dx = ePos.current.x - e.pageX;
     const dy = e.pageY - ePos.current.y;
 
-    setPlane({...plane, x: plane.x + dx, y: plane.y + dy})
+    const newX = plane.x + dx/plane.zoom;
+    const newY = plane.y + dy/plane.zoom;
+
+    setPlane({...plane, x: newX, y: newY})
     ePos.current = {x: e.pageX, y: e.pageY};
 }

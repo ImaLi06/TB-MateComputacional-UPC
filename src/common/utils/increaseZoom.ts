@@ -9,9 +9,9 @@ export function increaseZoom(
 
     if(e.ctrlKey){
         if(e.deltaY > 0){
-            newZoom /= 1.1;
+            newZoom /= 1.05;
         } else{
-            newZoom *= 1.1;
+            newZoom *= 1.05;
         }
     } else{
         if(e.deltaY > 0){
@@ -21,5 +21,4 @@ export function increaseZoom(
         }
     }
     setPlane({...plane, zoom: newZoom})
-    console.log(plane);
 }

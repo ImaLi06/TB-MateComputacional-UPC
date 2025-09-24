@@ -1,20 +1,29 @@
 import type { Plane } from "../../types/plane";
+import getCanvasCoord from "../getCanvasCoord";
 
 export default function drawAxes(
     context: CanvasRenderingContext2D,
     plane: Plane
 ){  
-    context.beginPath();
-    context.moveTo(0, (window.innerHeight / 2) + 0.5 + plane.y);
-    context.lineTo(window.innerWidth, (window.innerHeight / 2) + 0.5 + plane.y);
-    context.strokeStyle = "black";
-    context.lineWidth = 0.8;
-    context.stroke();
+    const {newX, newY} = getCanvasCoord(plane, {x: 0, y: 0});
 
-    context.beginPath();
-    context.moveTo((window.innerWidth/2) + 0.5 + plane.x, 0);
-    context.lineTo((window.innerWidth/2) + 0.5 + plane.x, window.innerHeight);
-    context.strokeStyle = "black";
-    context.lineWidth = 0.8;
-    context.stroke();
+    //X-axis
+    if(newY+0.5 >= -1 && newY+0.5 <= window.innerHeight + 1){
+        context.beginPath();
+        context.moveTo(0, newY+0.5);
+        context.lineTo(window.innerWidth, newY+0.5);
+        context.strokeStyle = "black";
+        context.lineWidth = 0.8;
+        context.stroke();
+    }
+
+    //Y-axis
+    if(newX >= -1 && newX <= window.innerWidth + 1){
+        context.beginPath();
+        context.moveTo(newX+0.5, 0);
+        context.lineTo(newX+0.5, window.innerHeight);
+        context.strokeStyle = "black";
+        context.lineWidth = 0.8;
+        context.stroke();
+    }
 }
