@@ -4,6 +4,7 @@ import { useRef, useEffect } from 'react';
 import drawPlane from '../../common/utils/canvas/drawPlane';
 import type { Plane } from '../../common/types/plane';
 import tools from '../../common/constants/tools';
+import { increaseZoom } from '../../common/utils/increaseZoom';
 
 interface CanvasProps{
     nodeList: Node[];
@@ -22,11 +23,14 @@ const Canvas = (props: CanvasProps) => {
     const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
         tools[toolInd].onClick(nodeList, setNodeList, e.pageX, e.pageY);
     }
-    const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) =>{
-        tools[toolInd].onMouseDown(isDragging, lastMouse, e)
+    const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+        tools[toolInd].onMouseDown(isDragging, lastMouse, e);
     }
-    const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) =>{
-        tools[toolInd].onMouseMove(isDragging, plane, setPlane, e, lastMouse)
+    const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+        tools[toolInd].onMouseMove(isDragging, plane, setPlane, e, lastMouse);
+    }
+    const handleWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
+        increaseZoom(e, plane, setPlane);
     }
 
     useEffect(() => {
@@ -49,7 +53,7 @@ const Canvas = (props: CanvasProps) => {
 
     return <canvas ref={canvasRef} 
     onClick={handleClick} onMouseDown={handleMouseDown}
-    onMouseMove={handleMouseMove}
+    onMouseMove={handleMouseMove} onWheel={handleWheel}
     />;
 };
 

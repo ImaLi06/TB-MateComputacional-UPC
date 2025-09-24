@@ -1,7 +1,7 @@
 import './App.css'
 import ToolBar from './pages/Home/toolBar'
 import DetailBar from './pages/Home/detailBar'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Path } from './common/types/path';
 import type { Plane } from './common/types/plane';
 import { PathContext } from './common/contexts/pathContext';
@@ -13,6 +13,18 @@ function App() {
   const [path, setPath] = useState<Path|null>(null);
   const [nodeList, setNodeList] = useState<Node[]>([]);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
+
+  useEffect(() => {
+    const handler = (e: WheelEvent) => {
+      if (e.ctrlKey) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener("wheel", handler, { passive: false });
+    return () => window.removeEventListener("wheel", handler);
+  }, []);
+
 
   return (
     <>
