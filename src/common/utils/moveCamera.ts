@@ -1,3 +1,4 @@
+import { gridSize } from "../constants/planeGrid";
 import type { Plane } from "../types/plane";
 
 export function activateDrag(
@@ -27,8 +28,8 @@ export function moveCamera(
     const dx = ePos.current.x - e.pageX;
     const dy = e.pageY - ePos.current.y;
 
-    const newX = plane.x + dx/plane.zoom;
-    const newY = plane.y + dy/plane.zoom;
+    const newX = plane.x + (dx/plane.zoom)/gridSize;
+    const newY = plane.y + (dy/plane.zoom)/gridSize;
 
     setPlane({...plane, x: newX, y: newY})
     ePos.current = {x: e.pageX, y: e.pageY};

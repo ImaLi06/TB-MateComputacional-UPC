@@ -1,3 +1,4 @@
+import { gridSize } from "../constants/planeGrid";
 import type { Plane } from "../types/plane";
 
 export default function getCanvasCoord(
@@ -7,8 +8,8 @@ export default function getCanvasCoord(
     const dx = coord.x - plane.x;
     const dy = plane.y - coord.y;
 
-    const newX = (window.innerWidth/2) + plane.zoom*dx;
-    const newY = (window.innerHeight/2) + plane.zoom*dy;
+    const newX = (window.innerWidth/2) + plane.zoom*dx*gridSize;
+    const newY = (window.innerHeight/2) + plane.zoom*dy*gridSize;
 
     return {newX: newX, newY: newY};
 }

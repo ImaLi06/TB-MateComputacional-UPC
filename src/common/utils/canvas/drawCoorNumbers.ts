@@ -10,32 +10,32 @@ export default function drawCoorNumbers(
     let canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     while(canvasCoord.newX <= window.innerWidth){
         drawNumber(`${coorX}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorX+=100;
+        coorX+=1;
         canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     }
 
-    coorX = -100;
+    coorX = -1;
     canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     while(canvasCoord.newX >= 0){
         drawNumber(`${coorX}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorX-=100;
+        coorX-=1;
         canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     }
 
-    coorY = 100;
+    coorY = 1;
     coorX = 0;
     canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     while(canvasCoord.newY >= 0){
         drawNumber(`${coorY}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorY+=100;
+        coorY+=1;
         canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     }
 
-    coorY = -100;
+    coorY = -1;
     canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     while(canvasCoord.newY <= window.innerHeight){
         drawNumber(`${coorY}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorY-=100;
+        coorY-=1;
         canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
     }
 }
@@ -46,6 +46,6 @@ function drawNumber(
     x: number,
     y: number
 ){
-    context.font = "10px serif";
+    context.font = "10px arial";
     context.fillText(value, x, y);
 }
