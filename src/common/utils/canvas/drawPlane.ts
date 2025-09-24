@@ -14,7 +14,6 @@ export default function drawPlane(
     const bottomLimit = window.innerHeight*-1;
 
     drawCoord(context, plane)
-    console.log(plane);
 
     for(let node of nodeList){
         if( node.x + node.r >= leftLimit && 

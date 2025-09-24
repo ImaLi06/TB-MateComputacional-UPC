@@ -7,18 +7,11 @@ export function increaseZoom(
 ){
     let newZoom = plane.zoom
 
-    if(e.ctrlKey){
-        if(e.deltaY > 0){
-            newZoom /= 1.05;
-        } else{
-            newZoom *= 1.05;
-        }
+    if(e.deltaY > 0){
+        newZoom /= 1.05;
     } else{
-        if(e.deltaY > 0){
-            newZoom *= 1.1;
-        } else{
-            newZoom /= 1.1;
-        }
+        newZoom *= 1.05;
     }
+
     setPlane({...plane, zoom: newZoom})
 }
