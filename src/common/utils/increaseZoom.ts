@@ -5,12 +5,12 @@ export function increaseZoom(
     plane: Plane,
     setPlane: (t: Plane)=>void
 ){
-    let newZoom = plane.zoom
+    let newZoom = plane.zoom;
 
     if(e.deltaY > 0){
-        newZoom /= 1.05;
+        newZoom /= 1.03;
     } else{
-        newZoom *= 1.05;
+        newZoom *= 1.03;
     }
 
     setPlane({...plane, zoom: newZoom})

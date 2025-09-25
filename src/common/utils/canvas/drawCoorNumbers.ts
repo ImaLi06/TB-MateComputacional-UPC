@@ -5,38 +5,47 @@ export default function drawCoorNumbers(
     context: CanvasRenderingContext2D,
     plane: Plane
 ){
-    let coorX = 0;
-    let coorY = 0;
-    let canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
-    while(canvasCoord.newX <= window.innerWidth){
-        drawNumber(`${coorX}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorX+=1;
-        canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
+    drawNumberSequence(context, plane, 1, 0, "x-axis");
+    drawNumberSequence(context, plane, -1, 0, "x-axis");
+    drawNumberSequence(context, plane, 0, 1, "y-axis");
+    drawNumberSequence(context, plane, 0, -1, "y-axis");
+}
+
+const steps = [1, 2, 5];
+
+function drawNumberSequence(
+    context: CanvasRenderingContext2D,
+    plane: Plane,
+    dx: 1|0|-1,
+    dy: 1|0|-1,
+    axis: "y-axis"|"x-axis"
+){
+    const getStep = () => { 
+        const pow10 = Math.floor(Math.log10(plane.zoom)); 
+        const base = plane.zoom / Math.pow(10, pow10); 
+        const idx = base < 2 ? 0 : base < 5 ? 1 : 2; 
+        return steps[idx]*Math.pow(10, pow10); 
     }
 
-    coorX = -1;
-    canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
-    while(canvasCoord.newX >= 0){
-        drawNumber(`${coorX}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorX-=1;
-        canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
+    const clean = (num: number) => {
+        const factor = Math.pow(10, 10);
+        return Math.round(num * factor) / factor;
     }
 
-    coorY = 1;
-    coorX = 0;
-    canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
-    while(canvasCoord.newY >= 0){
-        drawNumber(`${coorY}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorY+=1;
-        canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
-    }
+    const difX = dx/getStep();
+    const difY = dy/getStep();
 
-    coorY = -1;
-    canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
-    while(canvasCoord.newY <= window.innerHeight){
-        drawNumber(`${coorY}`, context, canvasCoord.newX, canvasCoord.newY);
-        coorY-=1;
-        canvasCoord = getCanvasCoord(plane, {x: coorX, y: coorY});
+    let x = difX;
+    let y = difY;
+    let canvasCoord = getCanvasCoord(plane, {x: x, y: y});
+    while(
+        canvasCoord.newX >= 0 && canvasCoord.newX <= window.innerWidth &&
+        canvasCoord.newY >= 0 && canvasCoord.newY <= window.innerHeight
+    ){
+        drawNumber(axis == "y-axis" ? `${y}`: `${x}`, context, canvasCoord.newX, canvasCoord.newY);
+        x += difX; y += difY;
+        x = clean(x); y = clean(y);
+        canvasCoord = getCanvasCoord(plane, {x: x, y: y});
     }
 }
 
@@ -46,6 +55,7 @@ function drawNumber(
     x: number,
     y: number
 ){
-    context.font = "10px arial";
+    context.font = "10px Arial";
+    context.textAlign = "center";
     context.fillText(value, x, y);
 }
