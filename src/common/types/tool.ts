@@ -10,7 +10,8 @@ export interface Tool{
         nodeList: Node[], 
         setNodeList: (t: Node[])=>void,
         x: number, 
-        y: number
+        y: number,
+        plane: Plane
     )=>void;
     onMouseMove: (
         isDraggin: React.RefObject<boolean>,

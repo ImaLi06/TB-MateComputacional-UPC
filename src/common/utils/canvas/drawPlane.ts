@@ -1,5 +1,6 @@
 import type { Node } from "../../types/node";
 import type { Plane } from "../../types/plane";
+import getCanvasCoord from "../getCanvasCoord";
 import drawAxes from "./drawAxes";
 import drawCoorNumbers from "./drawCoorNumbers";
 
@@ -31,12 +32,12 @@ function drawNode(
     context: CanvasRenderingContext2D,
     plane: Plane,
 ){
-    const x =  (window.innerWidth/2) + (node.x - plane.x);
-    const y =  (window.innerHeight/2) + (plane.y - node.y);
+    const canvasCoord = getCanvasCoord(plane, {x: node.x, y: node.y});
+    console.log(node);
 
     context.beginPath();
     context.fillStyle = "#515CC6";
-    context.arc(x, y, node.r, 0, Math.PI * 2, true);
+    context.arc(canvasCoord.newX, canvasCoord.newY, node.r, 0, Math.PI * 2, true);
     context.fill();
 }
 
