@@ -19,7 +19,6 @@ function drawNode(
     ind: number
 ){
     const canvasCoord = getCanvasCoord(plane, {x: node.x, y: node.y});
-    console.log(node);
 
     context.beginPath();
     context.fillStyle = "#515CC6";
@@ -29,4 +28,12 @@ function drawNode(
     context.textAlign = "center";
     context.fillStyle = "#ffffffff";
     context.fillText(`${ind+1}`, canvasCoord.newX, canvasCoord.newY + 3);
+    
+    if(node.selected) {
+        context.beginPath();
+        context.strokeStyle = "#ffae00ff";
+        context.lineWidth = 4;
+        context.arc(canvasCoord.newX, canvasCoord.newY, node.r, 0, Math.PI * 2, true);
+        context.stroke();
+    }
 }

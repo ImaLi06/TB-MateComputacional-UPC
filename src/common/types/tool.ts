@@ -23,6 +23,10 @@ export interface Tool{
         isDraggin: React.RefObject<boolean>,
         ePos: React.RefObject<{x: number, y: number}>,
         e: React.MouseEvent<HTMLCanvasElement>,
+        nodeList: Node[],
+        setNodeList: (t: Node[]) => void,
+        setSelectedNode: (t: number) => void,
+        plane: Plane
     )=>void;
     onMouseUp: (
         isDraggin: React.RefObject<boolean>

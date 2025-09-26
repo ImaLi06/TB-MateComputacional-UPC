@@ -1,10 +1,11 @@
 import type { Node } from '../../common/types/node';
 import '../styles.css'
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useContext } from 'react';
 import drawPlane from '../../common/utils/canvas/drawPlane';
 import type { Plane } from '../../common/types/plane';
 import tools from '../../common/constants/tools';
 import { increaseZoom } from '../../common/utils/increaseZoom';
+import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook';
 
 interface CanvasProps{
     nodeList: Node[];
@@ -15,6 +16,8 @@ interface CanvasProps{
 }
 
 const Canvas = (props: CanvasProps) => {
+    const selectedNode = useContext(SelectedNodeContext);
+
     const {nodeList, setNodeList, toolInd, plane, setPlane} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const isDragging = useRef<boolean>(false)
@@ -24,7 +27,9 @@ const Canvas = (props: CanvasProps) => {
         tools[toolInd].onClick(nodeList, setNodeList, e, plane);
     }
     const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
-        tools[toolInd].onMouseDown(isDragging, lastMouse, e);
+        tools[toolInd].onMouseDown(
+            isDragging, lastMouse, e, nodeList, setNodeList, selectedNode.setSelectedNode, plane
+        );
     }
     const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
         tools[toolInd].onMouseMove(isDragging, plane, setPlane, e, lastMouse);
