@@ -1,6 +1,6 @@
 import type { Node } from "../types/node";
 import type { Plane } from "../types/plane";
-import getPlaneCoord from "./getPlaneCoord";
+import getCanvasCoord from "./getCanvasCoord";
 
 export default function deleteNode(
     nodeList: Node[],
@@ -8,12 +8,11 @@ export default function deleteNode(
     e: React.MouseEvent<HTMLCanvasElement>,
     plane: Plane
 ){
-    const {dx, dy} = getPlaneCoord(plane, {x: e.pageX, y: e.pageY});
     setNodeList(
-        nodeList.filter(node=>
-            (node.x < dx - node.r || node.x > dx + node.r) 
-            || 
-            (node.y < dy - node.r || node.y > dy + node.r)
-        )
+        nodeList.filter(node=>{
+            const {newX, newY} = getCanvasCoord(plane, {x: node.x, y: node.y});
+            return (e.pageX > newX + node.r || newX - node.r > e.pageX) || 
+            (e.pageY > newY + node.r || newY - node.r > e.pageY)
+        })
     )
 }
