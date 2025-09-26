@@ -21,7 +21,7 @@ const Canvas = (props: CanvasProps) => {
     const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})
 
     const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-        tools[toolInd].onClick(nodeList, setNodeList, e.pageX, e.pageY, plane);
+        tools[toolInd].onClick(nodeList, setNodeList, e, plane);
     }
     const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
         tools[toolInd].onMouseDown(isDragging, lastMouse, e);

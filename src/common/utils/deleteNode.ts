@@ -1,13 +1,14 @@
 import type { Node } from "../types/node";
-import transformCoor from "./getPlaneCoord";
+import type { Plane } from "../types/plane";
+import getPlaneCoord from "./getPlaneCoord";
 
 export default function deleteNode(
     nodeList: Node[],
     setNodeList: (t: Node[])=>void,
-    x: number,
-    y: number,
+    e: React.MouseEvent<HTMLCanvasElement>,
+    plane: Plane
 ){
-    const {dx, dy} = transformCoor(x, y);
+    const {dx, dy} = getPlaneCoord(plane, {x: e.pageX, y: e.pageY});
     setNodeList(
         nodeList.filter(node=>
             (node.x < dx - node.r || node.x > dx + node.r) 

@@ -9,8 +9,7 @@ export interface Tool{
     onClick: (
         nodeList: Node[], 
         setNodeList: (t: Node[])=>void,
-        x: number, 
-        y: number,
+        e: React.MouseEvent<HTMLCanvasElement>,
         plane: Plane
     )=>void;
     onMouseMove: (

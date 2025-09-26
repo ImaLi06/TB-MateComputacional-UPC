@@ -5,10 +5,9 @@ import getPlaneCoord from "./getPlaneCoord";
 export default function addNode(
     nodeList: Node[], 
     setNodeList: (t: Node[])=>void,
-    x: number, 
-    y: number,
+    e: React.MouseEvent<HTMLCanvasElement>,
     plane: Plane
 ){
-    const {dx, dy} = getPlaneCoord(plane, {x: x, y: y});
+    const {dx, dy} = getPlaneCoord(plane, {x: e.pageX, y: e.pageY});
     setNodeList([...nodeList, {x:dx, y:dy,r:10}]);
 }
