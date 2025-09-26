@@ -1,5 +1,6 @@
 import type { Plane } from "../../types/plane";
 import getCanvasCoord from "../getCanvasCoord";
+import getPlaneCoord from "../getPlaneCoord";
 
 export default function drawCoorNumbers(
     context: CanvasRenderingContext2D,
@@ -42,7 +43,7 @@ function drawNumberSequence(
         canvasCoord.newX >= 0 && canvasCoord.newX <= window.innerWidth &&
         canvasCoord.newY >= 0 && canvasCoord.newY <= window.innerHeight
     ){
-        drawNumber(axis == "y-axis" ? `${y}`: `${x}`, context, canvasCoord.newX, canvasCoord.newY);
+        drawNumber(axis == "y-axis" ? `${y}`: `${x}`, context, canvasCoord.newX, canvasCoord.newY, axis);
         x += difX; y += difY;
         x = clean(x); y = clean(y);
         canvasCoord = getCanvasCoord(plane, {x: x, y: y});
@@ -53,9 +54,16 @@ function drawNumber(
     value: string, 
     context: CanvasRenderingContext2D,
     x: number,
-    y: number
+    y: number, 
+    axis: "y-axis"|"x-axis"
 ){
+    let textAlign: CanvasTextAlign = "left";
+    if(axis == "x-axis") textAlign = "center"
     context.font = "10px Arial";
-    context.textAlign = "center";
-    context.fillText(value, x, y);
+    context.textAlign = textAlign;
+    context.fillText(
+        value,
+        x + (axis == "y-axis"?6:0), 
+        y + (axis == "x-axis"?-4:0)
+    );
 }
