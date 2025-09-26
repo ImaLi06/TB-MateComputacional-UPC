@@ -1,5 +1,6 @@
 import type { Plane } from "../../types/plane";
 import getCanvasCoord from "../getCanvasCoord";
+import getPlaneCoord from "../getPlaneCoord";
 
 export default function drawCoorNumbers(
     context: CanvasRenderingContext2D,
@@ -26,7 +27,6 @@ function drawNumberSequence(
         const idx = base < 2 ? 0 : base < 5 ? 1 : 2; 
         return steps[idx]*Math.pow(10, pow10); 
     }
-
     const clean = (num: number) => {
         const factor = Math.pow(10, 10);
         return Math.round(num * factor) / factor;
@@ -35,8 +35,33 @@ function drawNumberSequence(
     const difX = dx/getStep();
     const difY = dy/getStep();
 
-    let x = difX;
-    let y = difY;
+    const getXBeginning = () => {
+        switch(dx){
+            case 0:
+                return difX;
+            case 1:
+                const canvasCero = getPlaneCoord(plane, {x: 0, y: 0}).dx;
+                return Math.max(difX, Math.ceil(canvasCero/difX)*difX);
+            case -1:
+                const canvasEnd = getPlaneCoord(plane, {x: window.innerWidth, y: 0}).dx;
+                return Math.min(difX, Math.ceil(canvasEnd/difX)*difX);
+        }
+    }
+    const getYBeginning = () => {
+        switch(dy){
+            case 0:
+                return difY;
+            case 1:
+                const canvasEnd = getPlaneCoord(plane, {x: 0, y: window.innerHeight}).dy;
+                return Math.max(difY, Math.ceil(canvasEnd/difY)*difY);
+            case -1:
+                const canvasCero = getPlaneCoord(plane, {x: 0, y: 0}).dy;
+                return Math.min(difY, Math.ceil(canvasCero/difY)*difY);
+        }
+    }
+
+    let x = getXBeginning();
+    let y = getYBeginning();
     let canvasCoord = getCanvasCoord(plane, {x: x, y: y});
     while(
         canvasCoord.newX >= 0 && canvasCoord.newX <= window.innerWidth &&
