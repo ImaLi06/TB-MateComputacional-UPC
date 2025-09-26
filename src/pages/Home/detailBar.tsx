@@ -3,6 +3,7 @@ import styles from '../Home/detailBar.module.css'
 import TextField from '../../components/textField'
 import DropDown from '../../components/dropDown'
 import { useContext } from 'react'
+import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook'
 
 export default function DetailBar(){
     return(
@@ -14,6 +15,7 @@ export default function DetailBar(){
 }
 
 function NodeDetails(){
+    const selectedNode = useContext(SelectedNodeContext)
     return(
         <div className={styles.nodeSection}>
             <h2 className={styles.sectionTitle}>Nodo</h2>

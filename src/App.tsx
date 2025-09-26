@@ -5,10 +5,12 @@ import { useState, useEffect } from 'react';
 import type { Plane } from './common/types/plane';
 import Canvas from './pages/Home/canvas';
 import type { Node } from './common/types/node';
+import { SelectedNodeContext } from './common/contexts/selectedNodeHook';
 
 function App() {
   const [tool, setTool] = useState(0);
   const [nodeList, setNodeList] = useState<Node[]>([]);
+  const [selectedNode, setSelectedNode] = useState(0);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
 
   useEffect(() => {
@@ -25,13 +27,15 @@ function App() {
 
   return (
     <>
-      <Canvas 
-      nodeList={nodeList} setNodeList={setNodeList} 
-      plane={plane} setPlane={setPlane}
-      toolInd={tool}
-      />
       <ToolBar sTool={tool} setTool={setTool}/>
-      <DetailBar/>
+      <SelectedNodeContext value={{selectedNode, setSelectedNode}}>
+        <Canvas 
+        nodeList={nodeList} setNodeList={setNodeList} 
+        plane={plane} setPlane={setPlane}
+        toolInd={tool}
+        />
+        <DetailBar/>
+      </SelectedNodeContext>
     </>
   )
 }
