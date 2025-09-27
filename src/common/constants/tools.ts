@@ -9,7 +9,7 @@ import sDeleteIcon from '../../assets/sDeleteIcon.svg?react'
 import type { Tool } from '../types/tool'
 import addNode from '../utils/addNode'
 import deleteNode from '../utils/deleteNode'
-import { activateDrag, deactivateDrag, moveCamera } from '../utils/moveCamera'
+import { activateDrag, desactivateDrag, moveCameraOrNode } from '../utils/dragActions'
 
 const tools: Tool[] = [
     {
@@ -19,8 +19,8 @@ const tools: Tool[] = [
         sicon: sCursorIcon,
         onClick: ()=>{},
         onMouseDown: activateDrag,
-        onMouseMove: moveCamera,
-        onMouseUp: deactivateDrag
+        onMouseMove: moveCameraOrNode,
+        onMouseUp: desactivateDrag
     },
     {
         id: 1,

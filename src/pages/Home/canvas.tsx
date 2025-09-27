@@ -20,7 +20,7 @@ const Canvas = (props: CanvasProps) => {
 
     const {nodeList, setNodeList, toolInd, plane, setPlane} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const isDragging = useRef<boolean>(false)
+    const isDragging = useRef<"node"|"plane"|null>(null)
     const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})
 
     const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -32,7 +32,7 @@ const Canvas = (props: CanvasProps) => {
         );
     }
     const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
-        tools[toolInd].onMouseMove(isDragging, plane, setPlane, e, lastMouse);
+        tools[toolInd].onMouseMove(isDragging, plane, setPlane, e, lastMouse, nodeList, setNodeList, selectedNode.selectedNode);
     }
     const handleWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
         increaseZoom(e, plane, setPlane);

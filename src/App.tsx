@@ -10,7 +10,7 @@ import { SelectedNodeContext } from './common/contexts/selectedNodeHook';
 function App() {
   const [tool, setTool] = useState(0);
   const [nodeList, setNodeList] = useState<Node[]>([]);
-  const [selectedNode, setSelectedNode] = useState(0);
+  const [selectedNode, setSelectedNode] = useState(-1);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
 
   useEffect(() => {

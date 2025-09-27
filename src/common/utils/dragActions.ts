@@ -4,7 +4,7 @@ import type { Plane } from "../types/plane";
 import getCanvasCoord from "./getCanvasCoord";
 
 export function activateDrag(
-    isDraggin: React.RefObject<boolean>,
+    isDraggin: React.RefObject<"node"|"plane"|null>,
     ePos: React.RefObject<{ x:number; y:number }>,
     e: React.MouseEvent<HTMLCanvasElement>,
     nodeList: Node[],
@@ -12,8 +12,8 @@ export function activateDrag(
     setSelectedNode: (t: number) => void,
     plane: Plane
 ){
-    //ACTIVATE DRAG
-    isDraggin.current = true;
+    //ACTIVATE DRAG DEFAULT: PLANE
+    isDraggin.current = "plane";
     ePos.current = { x:e.pageX, y:e.pageY };
 
     //SELECT NODE
@@ -32,30 +32,48 @@ export function activateDrag(
         } else return {...val, selected: false}
     })
 
+
+    if(nodeSelected == false)setSelectedNode(-1);
+    else isDraggin.current = "node";
     setNodeList(newNodeList);
 }
 
-export function deactivateDrag(
-    isDraggin: React.RefObject<boolean>
+export function desactivateDrag(
+    isDraggin: React.RefObject<"node"|"plane"|null>
 ){
-    isDraggin.current = false;
+    isDraggin.current = null;
 }
 
-export function moveCamera(
-    isDraggin: React.RefObject<Boolean>,
+export function moveCameraOrNode(
+    isDraggin: React.RefObject<"node"|"plane"|null>,
     plane: Plane,
     setPlane: (t: Plane)=>void,
     e: React.MouseEvent<HTMLCanvasElement>,
-    ePos: React.RefObject<{ x: number; y: number }>
+    ePos: React.RefObject<{ x: number; y: number }>,
+    nodeList: Node[],
+    setNodeList: (t: Node[]) => void,
+    selectedNode: number
 ){
     if(!isDraggin.current) return;
 
     const dx = ePos.current.x - e.pageX;
     const dy = e.pageY - ePos.current.y;
+    const ind = selectedNode;
+    const updateNodeList = (newX : number, newY: number) => {
+        return nodeList.map((val: Node, index: number)=>{
+            if(index == ind) return {...val, x: newX, y: newY};
+            else return val;
+        })
+    }
 
-    const newX = plane.x + (dx/plane.zoom)/gridSize;
-    const newY = plane.y + (dy/plane.zoom)/gridSize;
-
-    setPlane({...plane, x: newX, y: newY})
+    if(isDraggin.current == "node"){
+        const newX = nodeList[ind].x - (dx/plane.zoom)/gridSize;
+        const newY = nodeList[ind].y - (dy/plane.zoom)/gridSize;
+        setNodeList(updateNodeList(newX, newY));
+    } else{ //MOVE PLANE
+        const newX = plane.x + (dx/plane.zoom)/gridSize;
+        const newY = plane.y + (dy/plane.zoom)/gridSize;
+        setPlane({...plane, x: newX, y: newY})
+    }
     ePos.current = {x: e.pageX, y: e.pageY};
 }

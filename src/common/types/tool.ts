@@ -13,14 +13,17 @@ export interface Tool{
         plane: Plane
     )=>void;
     onMouseMove: (
-        isDraggin: React.RefObject<boolean>,
+        isDraggin: React.RefObject<"node"|"plane"|null>,
         plane: Plane,
         setPlane: (t: Plane)=>void,
         e: React.MouseEvent<HTMLCanvasElement>,
-        ePos: React.RefObject<{ x: number; y: number}>
+        ePos: React.RefObject<{ x: number; y: number}>,
+        nodeList: Node[],
+        setNodeList: (t: Node[]) => void,
+        selectedNode: number
     )=>void;
     onMouseDown: (
-        isDraggin: React.RefObject<boolean>,
+        isDraggin: React.RefObject<"node"|"plane"|null>,
         ePos: React.RefObject<{x: number, y: number}>,
         e: React.MouseEvent<HTMLCanvasElement>,
         nodeList: Node[],
@@ -29,6 +32,6 @@ export interface Tool{
         plane: Plane
     )=>void;
     onMouseUp: (
-        isDraggin: React.RefObject<boolean>
+        isDraggin: React.RefObject<"node"|"plane"|null>
     )=>void;
 }
