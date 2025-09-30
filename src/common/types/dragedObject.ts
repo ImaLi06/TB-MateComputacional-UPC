@@ -1,0 +1,1 @@
+export type draggedObj = "node" | "plane" | "edge" | null;

@@ -9,7 +9,8 @@ import sDeleteIcon from '../../assets/sDeleteIcon.svg?react'
 import type { Tool } from '../types/tool'
 import addNode from '../utils/addNode'
 import deleteNode from '../utils/deleteNode'
-import { activateDrag, desactivateDrag, moveCameraOrNode } from '../utils/dragActions'
+import { activateDrag, deactivateDrag, moveCameraOrNode } from '../utils/dragActions'
+import { activateEdgeBuilding, buildEdge, deactivateEdgeBuilding } from '../utils/edgeActions'
 
 const tools: Tool[] = [
     {
@@ -20,7 +21,7 @@ const tools: Tool[] = [
         onClick: ()=>{},
         onMouseDown: activateDrag,
         onMouseMove: moveCameraOrNode,
-        onMouseUp: desactivateDrag
+        onMouseUp: deactivateDrag
     },
     {
         id: 1,
@@ -38,9 +39,9 @@ const tools: Tool[] = [
         icon: AddRelationIcon,
         sicon: sAddRelationIcon,
         onClick: ()=>{},
-        onMouseDown: ()=>{},
-        onMouseMove: ()=>{},
-        onMouseUp: ()=>{}
+        onMouseDown: activateEdgeBuilding,
+        onMouseMove: buildEdge,
+        onMouseUp: deactivateEdgeBuilding
     },
     {
         id: 3,

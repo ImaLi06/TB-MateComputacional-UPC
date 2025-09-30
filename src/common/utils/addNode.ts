@@ -9,5 +9,5 @@ export default function addNode(
     plane: Plane
 ){
     const {dx, dy} = getPlaneCoord(plane, {x: e.pageX, y: e.pageY});
-    setNodeList([...nodeList, {x:dx, y:dy,r:10,selected:false}]);
+    setNodeList([...nodeList, {x:dx, y:dy,r:10}]);
 }

@@ -1,16 +1,11 @@
 import { gridSize } from "../constants/planeGrid";
 import type { Node } from "../types/node";
-import type { Plane } from "../types/plane";
+import type { ToolContext } from "../types/tool";
 import getCanvasCoord from "./getCanvasCoord";
 
-export function activateDrag(
-    isDraggin: React.RefObject<"node"|"plane"|null>,
-    ePos: React.RefObject<{ x:number; y:number }>,
-    e: React.MouseEvent<HTMLCanvasElement>,
-    nodeList: Node[],
-    setSelectedNode: (t: number) => void,
-    plane: Plane
-){
+export function activateDrag(context: ToolContext){
+    const {isDraggin, ePos, e, nodeList, plane, setSelectedNode} = context
+
     //ACTIVATE DRAG DEFAULT: PLANE
     isDraggin.current = "plane";
     ePos.current = { x:e.pageX, y:e.pageY };
@@ -34,23 +29,16 @@ export function activateDrag(
     else isDraggin.current = "node";
 }
 
-export function desactivateDrag(
-    isDraggin: React.RefObject<"node"|"plane"|null>
-){
+export function deactivateDrag(context: ToolContext){
+    const {isDraggin} = context;
+
     isDraggin.current = null;
 }
 
-export function moveCameraOrNode(
-    isDraggin: React.RefObject<"node"|"plane"|null>,
-    plane: Plane,
-    setPlane: (t: Plane)=>void,
-    e: React.MouseEvent<HTMLCanvasElement>,
-    ePos: React.RefObject<{ x: number; y: number }>,
-    nodeList: Node[],
-    setNodeList: (t: Node[]) => void,
-    selectedNode: number
-){
-    if(!isDraggin.current) return;
+export function moveCameraOrNode(context: ToolContext){
+    const {isDraggin, e, ePos, selectedNode, nodeList, plane, setNodeList, setPlane} = context;
+
+    if(isDraggin.current == null) return;
 
     const dx = ePos.current.x - e.pageX;
     const dy = e.pageY - ePos.current.y;

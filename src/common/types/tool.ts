@@ -1,5 +1,7 @@
+import type { draggedObj } from "./dragedObject";
 import type { Node } from "./node";
 import type { Plane } from "./plane";
+import type { TempEdge } from "./tempEdge";
 
 export interface Tool{
     id: number;
@@ -13,25 +15,21 @@ export interface Tool{
         plane: Plane,
         setSelectedNode: (t:number)=>void
     )=>void;
-    onMouseMove: (
-        isDraggin: React.RefObject<"node"|"plane"|null>,
-        plane: Plane,
-        setPlane: (t: Plane)=>void,
-        e: React.MouseEvent<HTMLCanvasElement>,
-        ePos: React.RefObject<{ x: number; y: number}>,
-        nodeList: Node[],
-        setNodeList: (t: Node[]) => void,
-        selectedNode: number
-    )=>void;
-    onMouseDown: (
-        isDraggin: React.RefObject<"node"|"plane"|null>,
-        ePos: React.RefObject<{x: number, y: number}>,
-        e: React.MouseEvent<HTMLCanvasElement>,
-        nodeList: Node[],
-        setSelectedNode: (t: number) => void,
-        plane: Plane
-    )=>void;
-    onMouseUp: (
-        isDraggin: React.RefObject<"node"|"plane"|null>
-    )=>void;
+    onMouseMove: (t: ToolContext)=>void;
+    onMouseDown: (t: ToolContext)=>void;
+    onMouseUp: (t: ToolContext)=>void;
+}
+
+export interface ToolContext{
+    isDraggin: React.RefObject<draggedObj>,
+    plane: Plane,
+    setPlane: (t: Plane)=>void,
+    e: React.MouseEvent<HTMLCanvasElement>,
+    ePos: React.RefObject<{ x: number; y: number}>,
+    nodeList: Node[],
+    setNodeList: (t: Node[]) => void,
+    setSelectedNode: (t: number) => void,
+    selectedNode: number,
+    tempEdge: TempEdge|null,
+    setTempEdge: (t: TempEdge|null)=>void,
 }
