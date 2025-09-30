@@ -5,10 +5,11 @@ import getCanvasCoord from "../getCanvasCoord";
 export default function drawNodes(
     nodeList: Node[],
     plane: Plane,
-    context: CanvasRenderingContext2D
+    context: CanvasRenderingContext2D, 
+    selectedNode: number,
 ){
     for(let i = 0; i < nodeList.length; i++){
-        drawNode(nodeList[i], context, plane, i);
+        drawNode(nodeList[i], context, plane, i, selectedNode);
     }
 }
 
@@ -16,7 +17,8 @@ function drawNode(
     node: Node, 
     context: CanvasRenderingContext2D,
     plane: Plane,
-    ind: number
+    ind: number,
+    selectedNode: number
 ){
     const canvasCoord = getCanvasCoord(plane, {x: node.x, y: node.y});
 
@@ -29,7 +31,7 @@ function drawNode(
     context.fillStyle = "#ffffffff";
     context.fillText(`${ind+1}`, canvasCoord.newX, canvasCoord.newY + 3);
     
-    if(node.selected) {
+    if(ind == selectedNode) {
         context.beginPath();
         context.strokeStyle = "#ffae00ff";
         context.lineWidth = 4;

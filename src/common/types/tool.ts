@@ -10,7 +10,8 @@ export interface Tool{
         nodeList: Node[], 
         setNodeList: (t: Node[])=>void,
         e: React.MouseEvent<HTMLCanvasElement>,
-        plane: Plane
+        plane: Plane,
+        setSelectedNode: (t:number)=>void
     )=>void;
     onMouseMove: (
         isDraggin: React.RefObject<"node"|"plane"|null>,

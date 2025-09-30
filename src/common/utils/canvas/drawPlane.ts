@@ -8,10 +8,11 @@ import drawNodes from "./drawNodes";
 export default function drawPlane(
     nodeList: Node[],
     plane: Plane,
-    context: CanvasRenderingContext2D
+    context: CanvasRenderingContext2D,
+    selectedNode: number
 ){
     drawCoord(context, plane);
-    drawNodes(nodeList, plane, context);
+    drawNodes(nodeList, plane, context, selectedNode);
 }
 
 function drawCoord(

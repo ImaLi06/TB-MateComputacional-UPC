@@ -1,7 +1,7 @@
 import './App.css'
 import ToolBar from './pages/Home/toolBar'
 import DetailBar from './pages/Home/detailBar'
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { Plane } from './common/types/plane';
 import Canvas from './pages/Home/canvas';
 import type { Node } from './common/types/node';
@@ -12,6 +12,7 @@ function App() {
   const [nodeList, setNodeList] = useState<Node[]>([]);
   const [selectedNode, setSelectedNode] = useState(-1);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
+  const graph = useRef<number[][]>([]);
 
   useEffect(() => {
     const handler = (e: WheelEvent) => {

@@ -17,14 +17,14 @@ interface CanvasProps{
 
 const Canvas = (props: CanvasProps) => {
     const selectedNode = useContext(SelectedNodeContext);
-
+    
     const {nodeList, setNodeList, toolInd, plane, setPlane} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const isDragging = useRef<"node"|"plane"|null>(null)
     const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})
 
     const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-        tools[toolInd].onClick(nodeList, setNodeList, e, plane);
+        tools[toolInd].onClick(nodeList, setNodeList, e, plane, selectedNode.setSelectedNode);
     }
     const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
         tools[toolInd].onMouseDown(
@@ -45,7 +45,7 @@ const Canvas = (props: CanvasProps) => {
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
 
-        drawPlane(nodeList, plane, context);
+        drawPlane(nodeList, plane, context, selectedNode.selectedNode);
     }, [nodeList, plane]) 
 
     useEffect(() => {
