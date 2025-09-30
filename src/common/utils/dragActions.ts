@@ -8,7 +8,6 @@ export function activateDrag(
     ePos: React.RefObject<{ x:number; y:number }>,
     e: React.MouseEvent<HTMLCanvasElement>,
     nodeList: Node[],
-    setNodeList: (t: Node[]) => void,
     setSelectedNode: (t: number) => void,
     plane: Plane
 ){
@@ -18,24 +17,21 @@ export function activateDrag(
 
     //SELECT NODE
     let nodeSelected = false;
-    const newNodeList = nodeList.map((val: Node, ind: number)=>{
-        const x = val.x; const y = val.y;
+    for(let i = 0; i < nodeList.length; i++){
+        const x = nodeList[i].x; const y = nodeList[i].y;
         const valCanvas = getCanvasCoord(plane, {x: x, y: y})
         if(
-            valCanvas.newX + val.r >= ePos.current.x && valCanvas.newX - val.r <= ePos.current.x &&
-            valCanvas.newY + val.r >= ePos.current.y && valCanvas.newY - val.r <= ePos.current.y 
+            valCanvas.newX + nodeList[i].r >= ePos.current.x && valCanvas.newX - nodeList[i].r <= ePos.current.x &&
+            valCanvas.newY + nodeList[i].r >= ePos.current.y && valCanvas.newY - nodeList[i].r <= ePos.current.y 
             && !nodeSelected
         ){
             nodeSelected = true;
-            setSelectedNode(ind);
-            return {...val, selected: true};
-        } else return {...val, selected: false}
-    })
-
+            setSelectedNode(i);
+        }
+    }
 
     if(nodeSelected == false)setSelectedNode(-1);
     else isDraggin.current = "node";
-    setNodeList(newNodeList);
 }
 
 export function desactivateDrag(

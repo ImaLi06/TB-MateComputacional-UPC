@@ -28,7 +28,6 @@ export interface Tool{
         ePos: React.RefObject<{x: number, y: number}>,
         e: React.MouseEvent<HTMLCanvasElement>,
         nodeList: Node[],
-        setNodeList: (t: Node[]) => void,
         setSelectedNode: (t: number) => void,
         plane: Plane
     )=>void;
