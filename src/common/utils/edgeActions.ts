@@ -8,28 +8,26 @@ export function activateEdgeBuilding(context: ToolContext){
     let nodeSelected = false;
     for(let i = 0; i < nodeList.length; i++){
         const x = nodeList[i].x; const y = nodeList[i].y;
-        const valCanvas = getCanvasCoord(plane, {x: x, y: y})
+        const valCanvas = getCanvasCoord(plane, {x: x, y: y});
         if(
             valCanvas.newX + nodeList[i].r >= e.pageX && valCanvas.newX - nodeList[i].r <= e.pageX &&
             valCanvas.newY + nodeList[i].r >= e.pageY && valCanvas.newY - nodeList[i].r <= e.pageY 
             && !nodeSelected
         ){
-            const coord = getPlaneCoord(plane, {x: e.pageX, y: e.pageY})
-            setTempEdge({ix: coord.dx, iy: coord.dy, fx: coord.dx, fy: coord.dy});
+            setTempEdge({ix:x, iy: y, fx: x, fy: y});
             nodeSelected = true;
         }
     }
-
     if(nodeSelected)isDraggin.current = "edge";
     else isDraggin.current = null;
 }
 
 export function buildEdge(context: ToolContext){
     const {isDraggin, plane, e, tempEdge, setTempEdge} = context;
+    if(isDraggin.current != "edge") return;
 
-    if(!isDraggin) return;
     const coord = getPlaneCoord(plane, {x: e.pageX, y: e.pageY});
-    setTempEdge({...tempEdge, fx: coord.dx, fy: coord.dy})
+    if(tempEdge) setTempEdge({...tempEdge, fx: coord.dx, fy: coord.dy})
 }
 
 export function deactivateEdgeBuilding(context: ToolContext){

@@ -58,8 +58,8 @@ const Canvas = (props: CanvasProps) => {
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
 
-        drawPlane(nodeList, plane, context, selectedNode.selectedNode);
-    }, [nodeList, plane, selectedNode]) 
+        drawPlane(nodeList, plane, context, selectedNode.selectedNode, tempEdge);
+    }, [nodeList, plane, selectedNode, tempEdge]) 
 
     return <canvas ref={canvasRef} 
     onClick={handleClick} onMouseDown={handleMouseDown}

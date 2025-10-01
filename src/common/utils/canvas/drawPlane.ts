@@ -1,17 +1,21 @@
 import type { Node } from "../../types/node";
 import type { Plane } from "../../types/plane";
+import type { TempEdge } from "../../types/tempEdge";
 import drawAxes from "./drawAxes";
 import drawCoorNumbers from "./drawCoorNumbers";
 import drawNodes from "./drawNodes";
+import drawTempEdge from "./drawTempEdge";
 
 
 export default function drawPlane(
     nodeList: Node[],
     plane: Plane,
     context: CanvasRenderingContext2D,
-    selectedNode: number
+    selectedNode: number,
+    tempEdge: TempEdge|null
 ){
     drawCoord(context, plane);
+    drawTempEdge(context, tempEdge, plane)
     drawNodes(nodeList, plane, context, selectedNode);
 }
 
