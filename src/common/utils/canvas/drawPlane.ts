@@ -1,8 +1,10 @@
+import type { Edge } from "../../types/edge";
 import type { Node } from "../../types/node";
 import type { Plane } from "../../types/plane";
 import type { TempEdge } from "../../types/tempEdge";
 import drawAxes from "./drawAxes";
 import drawCoorNumbers from "./drawCoorNumbers";
+import drawEdges from "./drawEdges";
 import drawNodes from "./drawNodes";
 import drawTempEdge from "./drawTempEdge";
 
@@ -12,10 +14,12 @@ export default function drawPlane(
     plane: Plane,
     context: CanvasRenderingContext2D,
     selectedNode: number,
-    tempEdge: TempEdge|null
+    tempEdge: TempEdge|null,
+    graph: React.RefObject<Edge[][]>
 ){
     drawCoord(context, plane);
-    drawTempEdge(context, tempEdge, plane)
+    drawEdges(graph, context, nodeList, plane);
+    drawTempEdge(context, tempEdge, plane);
     drawNodes(nodeList, plane, context, selectedNode);
 }
 

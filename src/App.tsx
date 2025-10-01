@@ -6,13 +6,14 @@ import type { Plane } from './common/types/plane';
 import Canvas from './pages/Home/canvas';
 import type { Node } from './common/types/node';
 import { SelectedNodeContext } from './common/contexts/selectedNodeHook';
+import type { Edge } from './common/types/edge';
 
 function App() {
   const [tool, setTool] = useState(0);
   const [nodeList, setNodeList] = useState<Node[]>([]);
   const [selectedNode, setSelectedNode] = useState(-1);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
-  const graph = useRef<number[][]>([]);
+  const graph = useRef<Edge[][]>([]);
 
   useEffect(() => {
     const handler = (e: WheelEvent) => {
@@ -33,7 +34,7 @@ function App() {
         <Canvas 
         nodeList={nodeList} setNodeList={setNodeList} 
         plane={plane} setPlane={setPlane}
-        toolInd={tool}
+        toolInd={tool} graph={graph}
         />
         <DetailBar/>
       </SelectedNodeContext>

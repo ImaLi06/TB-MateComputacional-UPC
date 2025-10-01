@@ -8,20 +8,22 @@ import { increaseZoom } from '../../common/utils/increaseZoom';
 import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook';
 import type { TempEdge } from '../../common/types/tempEdge';
 import type { draggedObj } from '../../common/types/dragedObject';
+import type { Edge } from '../../common/types/edge';
 
 interface CanvasProps{
     nodeList: Node[];
     setNodeList: (t: Node[])=>void;
     plane: Plane;
     setPlane: (t: Plane)=>void;
-    toolInd: number
+    toolInd: number,
+    graph: React.RefObject<Edge[][]>
 }
 
 const Canvas = (props: CanvasProps) => {
     const selectedNode = useContext(SelectedNodeContext);
     const [tempEdge, setTempEdge] = useState<null|TempEdge>(null);
 
-    const {nodeList, setNodeList, toolInd, plane, setPlane} = props; 
+    const {nodeList, setNodeList, toolInd, plane, setPlane, graph} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const isDragging = useRef<draggedObj>(null)
     const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})
@@ -32,7 +34,8 @@ const Canvas = (props: CanvasProps) => {
         ePos: lastMouse, nodeList: nodeList, 
         setNodeList: setNodeList, setSelectedNode: selectedNode.setSelectedNode, 
         selectedNode: selectedNode.selectedNode, tempEdge: tempEdge, 
-        setTempEdge: setTempEdge
+        setTempEdge: setTempEdge,
+        graph: graph
     }
 
     const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -58,7 +61,7 @@ const Canvas = (props: CanvasProps) => {
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
 
-        drawPlane(nodeList, plane, context, selectedNode.selectedNode, tempEdge);
+        drawPlane(nodeList, plane, context, selectedNode.selectedNode, tempEdge, graph);
     }, [nodeList, plane, selectedNode, tempEdge]) 
 
     return <canvas ref={canvasRef} 

@@ -28,8 +28,8 @@ const tools: Tool[] = [
         name: "add-node",
         icon: AddNodeIcon,
         sicon: sAddNodeIcon,
-        onClick: addNode,
-        onMouseDown: ()=>{},
+        onClick: ()=>{},
+        onMouseDown: addNode,
         onMouseMove: ()=>{},
         onMouseUp: ()=>{}
     },

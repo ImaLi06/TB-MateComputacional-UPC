@@ -1,5 +1,5 @@
-import { gridSize } from "../constants/planeGrid";
-import type { Plane } from "../types/plane";
+import { gridSize } from "../../constants/planeGrid";
+import type { Plane } from "../../types/plane";
 
 export default function getCanvasCoord(
     plane: Plane,

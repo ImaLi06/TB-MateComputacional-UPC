@@ -1,13 +1,12 @@
 import type { Plane } from "../../types/plane";
 import type { TempEdge } from "../../types/tempEdge";
-import getCanvasCoord from "../getCanvasCoord";
+import getCanvasCoord from "../helpers/getCanvasCoord";
 
 export default function drawTempEdge(
     context: CanvasRenderingContext2D,
     tempEdge: TempEdge|null,
     plane: Plane
 ){
-    console.log(tempEdge);
     if(tempEdge == null) return;
     const iCoord = getCanvasCoord(plane, {x: tempEdge.ix, y: tempEdge.iy});
     const fCoord = getCanvasCoord(plane, {x: tempEdge.fx, y: tempEdge.fy});

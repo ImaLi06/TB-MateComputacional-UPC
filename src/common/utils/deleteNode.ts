@@ -1,6 +1,6 @@
 import type { Node } from "../types/node";
 import type { Plane } from "../types/plane";
-import getCanvasCoord from "./getCanvasCoord";
+import getCanvasCoord from "./helpers/getCanvasCoord";
 
 export default function deleteNode(
     nodeList: Node[],

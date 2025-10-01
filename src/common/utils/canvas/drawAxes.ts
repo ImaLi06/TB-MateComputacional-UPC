@@ -1,5 +1,5 @@
 import type { Plane } from "../../types/plane";
-import getCanvasCoord from "../getCanvasCoord";
+import getCanvasCoord from "../helpers/getCanvasCoord";
 
 export default function drawAxes(
     context: CanvasRenderingContext2D,

@@ -1,6 +1,6 @@
 import type { Plane } from "../../types/plane";
-import getCanvasCoord from "../getCanvasCoord";
-import getPlaneCoord from "../getPlaneCoord";
+import getCanvasCoord from "../helpers/getCanvasCoord";
+import getPlaneCoord from "../helpers/getPlaneCoord";
 
 export default function drawCoorNumbers(
     context: CanvasRenderingContext2D,

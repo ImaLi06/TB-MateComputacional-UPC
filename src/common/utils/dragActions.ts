@@ -1,7 +1,7 @@
 import { gridSize } from "../constants/planeGrid";
 import type { Node } from "../types/node";
 import type { ToolContext } from "../types/tool";
-import getCanvasCoord from "./getCanvasCoord";
+import getCanvasCoord from "./helpers/getCanvasCoord";
 
 export function activateDrag(context: ToolContext){
     const {isDraggin, ePos, e, nodeList, plane, setSelectedNode} = context

@@ -1,6 +1,8 @@
+import type { Edge } from "../types/edge";
 import type { ToolContext } from "../types/tool";
-import getCanvasCoord from "./getCanvasCoord";
-import getPlaneCoord from "./getPlaneCoord";
+import detectNodeCollision from "./helpers/detectNodeCollision";
+import getCanvasCoord from "./helpers/getCanvasCoord";
+import getPlaneCoord from "./helpers/getPlaneCoord";
 
 export function activateEdgeBuilding(context: ToolContext){
     const {isDraggin, plane, e, setTempEdge, nodeList} = context;
@@ -8,10 +10,8 @@ export function activateEdgeBuilding(context: ToolContext){
     let nodeSelected = false;
     for(let i = 0; i < nodeList.length; i++){
         const x = nodeList[i].x; const y = nodeList[i].y;
-        const valCanvas = getCanvasCoord(plane, {x: x, y: y});
         if(
-            valCanvas.newX + nodeList[i].r >= e.pageX && valCanvas.newX - nodeList[i].r <= e.pageX &&
-            valCanvas.newY + nodeList[i].r >= e.pageY && valCanvas.newY - nodeList[i].r <= e.pageY 
+            detectNodeCollision({x:e.pageX, y: e.pageY}, nodeList[i], plane)
             && !nodeSelected
         ){
             setTempEdge({ix:x, iy: y, fx: x, fy: y});
@@ -31,8 +31,37 @@ export function buildEdge(context: ToolContext){
 }
 
 export function deactivateEdgeBuilding(context: ToolContext){
-    const {isDraggin, setTempEdge} = context
+    const {isDraggin, setTempEdge, nodeList, tempEdge, plane, graph} = context;
+    if(tempEdge == null) return;
 
     isDraggin.current = null;
+
+    let nodeSelected = false;
+    let newEdge: Edge = {pA: -1, pB: -1, undirected: false, selected: false};
+    let canvasCoord;
+    for(let i = 0; i < nodeList.length; i++){
+        canvasCoord = getCanvasCoord(plane, {x: tempEdge.ix, y: tempEdge.iy});
+        if(
+            detectNodeCollision({x: canvasCoord.newX, y: canvasCoord.newY}, nodeList[i], plane)
+            && !nodeSelected
+        ){
+            newEdge = {...newEdge, pA: i};
+            nodeSelected = true;
+        }
+    }
+
+    nodeSelected = false;
+    for(let i = 0; i < nodeList.length; i++){
+        canvasCoord = getCanvasCoord(plane, {x: tempEdge.fx, y: tempEdge.fy});
+        if(
+            detectNodeCollision({x: canvasCoord.newX,y: canvasCoord.newY}, nodeList[i], plane)
+            && !nodeSelected && i != newEdge.pA
+        ){
+            newEdge = {...newEdge, pB: i};
+            nodeSelected = true;
+        }
+    }
+
+    if(nodeSelected) graph.current[newEdge.pA].push(newEdge);
     setTempEdge(null);
 }
