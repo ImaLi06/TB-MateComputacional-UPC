@@ -12,7 +12,7 @@ export function activateDrag(context: ToolContext){
 
     //SELECT NODE
     let nodeSelected = false;
-    for(let i = 0; i < nodeList.length; i++){
+    for(let i = nodeList.length-1; i >= 0; i--){
         const x = nodeList[i].x; const y = nodeList[i].y;
         const valCanvas = getCanvasCoord(plane, {x: x, y: y})
         if(
