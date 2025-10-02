@@ -2,6 +2,7 @@ import { gridSize } from "../constants/planeGrid";
 import type { Node } from "../types/node";
 import type { ToolContext } from "../types/tool";
 import getCanvasCoord from "./helpers/getCanvasCoord";
+import getPlaneCoord from "./helpers/getPlaneCoord";
 
 export function activateDrag(context: ToolContext){
     const {isDraggin, ePos, e, nodeList, plane, setSelectedNode} = context
@@ -51,9 +52,8 @@ export function moveCameraOrNode(context: ToolContext){
     }
 
     if(isDraggin.current == "node"){
-        const newX = nodeList[ind].x - (dx/plane.zoom)/gridSize;
-        const newY = nodeList[ind].y - (dy/plane.zoom)/gridSize;
-        setNodeList(updateNodeList(newX, newY));
+        const mousePlaneCoord = getPlaneCoord(plane, {x: e.pageX, y: e.pageY});
+        setNodeList(updateNodeList(mousePlaneCoord.dx, mousePlaneCoord.dy));
     } else{ //MOVE PLANE
         const newX = plane.x + (dx/plane.zoom)/gridSize;
         const newY = plane.y + (dy/plane.zoom)/gridSize;
