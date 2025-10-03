@@ -1,21 +1,27 @@
 import '../styles.css'
 import styles from '../Home/detailBar.module.css'
 import TextField from '../../components/textField'
-import DropDown from '../../components/dropDown'
 import { useContext } from 'react'
 import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook'
+import { FromToContext } from '../../common/contexts/fromToContext'
+import type { Node } from '../../common/types/node'
 
-export default function DetailBar(){
+interface DeatilBarProps{
+    nodeList: Node[]
+}
+
+export default function DetailBar(props: DeatilBarProps){
+    const {nodeList} = props;
     return(
         <div className={`container ${styles.detailBar}`}>
             <NodeDetails/>
-            <GraphDetails/>
+            <GraphDetails nodeList={nodeList}/>
         </div>
     )
 }
 
 function NodeDetails(){
-    const selectedNode = useContext(SelectedNodeContext)
+    const context = useContext(SelectedNodeContext)
     return(
         <div className={styles.nodeSection}>
             <h2 className={styles.sectionTitle}>Nodo</h2>
@@ -40,18 +46,31 @@ function NodeDetails(){
     )
 }
 
-function GraphDetails(){
+function GraphDetails(props: DeatilBarProps){
+    const context = useContext(FromToContext);
+    const { fromTo, setFromTo } = context;
+    const { nodeList } = props;
+    const handleChange = (key: "from" | "to") => (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setFromTo({...fromTo, [key]: e.target.value});
+    };
+
     return(
         <div className={styles.graphSection}>
             <h2 className={styles.sectionTitle}>Grafo</h2>
             <div className={styles.startEnd}>
                 <div>
                     <label htmlFor="start">Inicio:  </label>
-                    <DropDown options={[1,2,3,4]} dropDownId='start' dropDownName='start'/>
+                    <select id="start" name="start" onChange={handleChange("from")} value={fromTo.from??"-1"}>
+                    <option value="-">-</option>
+                    {nodeList.map((node, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
+                    </select>
                 </div>
                 <div>
                     <label htmlFor="end">Final:  </label>
-                    <DropDown options={[1,2,3,4]} dropDownId='end' dropDownName='end'/>
+                    <select id="end" name="end" onChange={handleChange("to")} value={fromTo.to??"-1"}>
+                    <option value="-">-</option>
+                    {nodeList.map((node, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
+                    </select>
                 </div>
             </div>
             <div className={styles.answer}>

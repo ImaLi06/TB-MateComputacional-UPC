@@ -7,6 +7,7 @@ import Canvas from './pages/Home/canvas';
 import type { Node } from './common/types/node';
 import { SelectedNodeContext } from './common/contexts/selectedNodeHook';
 import type { Edge } from './common/types/edge';
+import { FromToContext, type FromTo } from './common/contexts/fromToContext';
 
 function App() {
   const [tool, setTool] = useState(0);
@@ -14,6 +15,8 @@ function App() {
   const [selectedNode, setSelectedNode] = useState(-1);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
   const graph = useRef<Edge[][]>([]);
+  const hashGraph = useRef<Map<string, boolean>>(new Map);
+  const [fromTo, setFromTo] = useState<FromTo>({from:null, to:null});
 
   useEffect(() => {
     const handler = (e: WheelEvent) => {
@@ -31,12 +34,14 @@ function App() {
     <>
       <ToolBar sTool={tool} setTool={setTool}/>
       <SelectedNodeContext value={{selectedNode, setSelectedNode}}>
+      <FromToContext value={{fromTo, setFromTo}}>
         <Canvas 
         nodeList={nodeList} setNodeList={setNodeList} 
         plane={plane} setPlane={setPlane}
         toolInd={tool} graph={graph}
         />
-        <DetailBar/>
+        <DetailBar nodeList={nodeList}/>
+      </FromToContext>
       </SelectedNodeContext>
     </>
   )
