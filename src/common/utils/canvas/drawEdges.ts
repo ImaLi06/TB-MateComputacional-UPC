@@ -28,7 +28,7 @@ function drawEdge(
 ){
     const iCoord = getCanvasCoord(plane, {x: nodeList[from].x, y: nodeList[from].y});
     const fCoord = getCanvasCoord(plane, {x: nodeList[to].x, y: nodeList[to].y});
-    const headLength = 15;
+    const headLength = 18;
     const r = nodeList[0].r
 
     const xDistance = iCoord.newX - fCoord.newX;
@@ -41,7 +41,15 @@ function drawEdge(
     const mainPointX = fCoord.newX + triXDistance;
     const mainPointY = fCoord.newY + triYDistance;
 
+    const len = Math.sqrt(xDistance*xDistance + yDistance*yDistance);
+    const unitX = xDistance / len;
+    const unitY = yDistance / len;
+
+    const lineX = fCoord.newX + unitX * headLength;
+    const lineY = fCoord.newY + unitY * headLength;
+
     const edgeKey = getEdgeKey(from, to);
+
 
     if(hashGraph.get(edgeKey)?.selected){
         context.strokeStyle = "#feb226ff";
@@ -52,6 +60,11 @@ function drawEdge(
         context.fillStyle = "#769CD9";
     }
 
+    context.lineWidth = 8;
+    context.beginPath();
+    context.moveTo(iCoord.newX, iCoord.newY);
+    context.lineTo(lineX, lineY);
+    context.stroke();
 
     context.beginPath();
     context.moveTo(mainPointX, mainPointY);
