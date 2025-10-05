@@ -8,6 +8,7 @@ import type { Node } from './common/types/node';
 import { SelectedNodeContext } from './common/contexts/selectedNodeHook';
 import type { Edge } from './common/types/edge';
 import { FromToContext, type FromTo } from './common/contexts/fromToContext';
+import { PathLenghtContext } from './common/contexts/pathLenghtContext';
 
 function App() {
   const [tool, setTool] = useState(0);
@@ -17,6 +18,7 @@ function App() {
   const graph = useRef<Edge[][]>([]);
   const hashGraph = useRef<Map<string, boolean>>(new Map);
   const [fromTo, setFromTo] = useState<FromTo>({from:null, to:null});
+  const pathLenght = useRef<number|null>(null);
 
   useEffect(() => {
     const handler = (e: WheelEvent) => {
@@ -35,12 +37,14 @@ function App() {
       <ToolBar sTool={tool} setTool={setTool}/>
       <SelectedNodeContext value={{selectedNode, setSelectedNode}}>
       <FromToContext value={{fromTo, setFromTo}}>
+      <PathLenghtContext value={pathLenght}>
         <Canvas 
         nodeList={nodeList} setNodeList={setNodeList} 
         plane={plane} setPlane={setPlane}
         toolInd={tool} graph={graph}
         />
         <DetailBar nodeList={nodeList}/>
+      </PathLenghtContext>
       </FromToContext>
       </SelectedNodeContext>
     </>

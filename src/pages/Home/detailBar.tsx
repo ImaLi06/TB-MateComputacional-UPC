@@ -5,6 +5,7 @@ import { useContext } from 'react'
 import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook'
 import { FromToContext } from '../../common/contexts/fromToContext'
 import type { Node } from '../../common/types/node'
+import { PathLenghtContext } from '../../common/contexts/pathLenghtContext'
 
 interface DeatilBarProps{
     nodeList: Node[]
@@ -21,7 +22,7 @@ export default function DetailBar(props: DeatilBarProps){
 }
 
 function NodeDetails(){
-    const context = useContext(SelectedNodeContext)
+    const selectedNode = useContext(SelectedNodeContext)
     return(
         <div className={styles.nodeSection}>
             <h2 className={styles.sectionTitle}>Nodo</h2>
@@ -48,7 +49,9 @@ function NodeDetails(){
 
 function GraphDetails(props: DeatilBarProps){
     const context = useContext(FromToContext);
+    const pathLength = useContext(PathLenghtContext);
     const { fromTo, setFromTo } = context;
+
     const { nodeList } = props;
     const handleChange = (key: "from" | "to") => (e: React.ChangeEvent<HTMLSelectElement>) => {
         setFromTo({...fromTo, [key]: e.target.value});
@@ -75,7 +78,7 @@ function GraphDetails(props: DeatilBarProps){
             </div>
             <div className={styles.answer}>
                 <h3>Camino más corto</h3>
-                <h1>Null</h1>
+                <h1>{pathLength.current ?? "Null"}u</h1>
                 <h4>N° caminos: 2</h4>
             </div>
             <button className={styles.randomButton}>Generar aleatoriamente</button>
