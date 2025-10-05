@@ -29,16 +29,17 @@ function drawEdge(
     const iCoord = getCanvasCoord(plane, {x: nodeList[from].x, y: nodeList[from].y});
     const fCoord = getCanvasCoord(plane, {x: nodeList[to].x, y: nodeList[to].y});
     const headLength = 15;
-    const dx = fCoord.newX - iCoord.newX;
-    const dy = fCoord.newY - iCoord.newY;
-    const angle = Math.atan2(dy, dx);
+    const r = nodeList[0].r
 
-    const len = Math.sqrt(dx*dx + dy*dy);
-    const unitX = dx / len;
-    const unitY = dy / len;
+    const xDistance = iCoord.newX - fCoord.newX;
+    const yDistance = iCoord.newY - fCoord.newY;
 
-    const lineX = fCoord.newX - unitX * headLength;
-    const lineY = fCoord.newY - unitY * headLength;
+    const mainAngle = Math.atan2(yDistance, xDistance);
+    const triYDistance = r * Math.sin(mainAngle);
+    const triXDistance = r * Math.cos(mainAngle);
+
+    const mainPointX = fCoord.newX + triXDistance;
+    const mainPointY = fCoord.newY + triYDistance;
 
     const edgeKey = getEdgeKey(from, to);
 
@@ -50,23 +51,17 @@ function drawEdge(
         context.strokeStyle = "#769CD9";
         context.fillStyle = "#769CD9";
     }
-    context.lineWidth = 8;
-  //PALO
-    context.beginPath();
-    context.moveTo(iCoord.newX, iCoord.newY);
-    context.lineTo(lineX, lineY);
-    context.stroke();
 
-  //TRIANGULO
+
     context.beginPath();
-    context.moveTo(fCoord.newX, fCoord.newY);
+    context.moveTo(mainPointX, mainPointY);
     context.lineTo(
-        fCoord.newX - headLength * Math.cos(angle - Math.PI / 6),
-        fCoord.newY - headLength * Math.sin(angle - Math.PI / 6)
+        mainPointX + headLength * Math.cos(mainAngle - Math.PI / 6),
+        mainPointY + headLength * Math.sin(mainAngle - Math.PI / 6)
     );
     context.lineTo(
-        fCoord.newX - headLength * Math.cos(angle + Math.PI / 6),
-        fCoord.newY - headLength * Math.sin(angle + Math.PI / 6)
+        mainPointX + headLength * Math.cos(mainAngle + Math.PI / 6),
+        mainPointY + headLength * Math.sin(mainAngle + Math.PI / 6)
     );
     context.closePath();
     context.fill();
