@@ -82,3 +82,8 @@ h3{
 .coordinates h3{
     margin: 0 0 8px 0;
 }
+
+select{
+    background-color: white;
+    border-radius: 3px;
+}

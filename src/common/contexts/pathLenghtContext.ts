@@ -1,3 +1,8 @@
 import { createContext } from "react";
 
-export const PathLenghtContext = createContext<React.RefObject<number|null>>(null!);
+interface PathLenghtContextType {
+    pathLength: number|null;
+    setPathLength: (t: number|null) => void;
+};
+
+export const PathLenghtContext = createContext<PathLenghtContextType>(null!);

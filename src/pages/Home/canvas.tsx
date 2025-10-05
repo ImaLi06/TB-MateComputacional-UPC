@@ -25,7 +25,7 @@ interface CanvasProps{
 
 const Canvas = (props: CanvasProps) => {
     const selectedNode = useContext(SelectedNodeContext);
-    const pathLength = useContext(PathLenghtContext);
+    const {setPathLength, pathLength} = useContext(PathLenghtContext);
     const fromTo = useContext(FromToContext);
     const [tempEdge, setTempEdge] = useState<null|TempEdge>(null);
 
@@ -67,7 +67,7 @@ const Canvas = (props: CanvasProps) => {
 
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
-        findShortestPath(graph, nodeList, pathLength, fromTo.fromTo, hashGraph)
+        findShortestPath(graph, nodeList, pathLength,setPathLength, fromTo.fromTo, hashGraph)
         drawPlane(nodeList, plane, context, selectedNode.selectedNode, tempEdge, graph, hashGraph.current);
     }, [nodeList, plane, selectedNode, tempEdge]) 
 

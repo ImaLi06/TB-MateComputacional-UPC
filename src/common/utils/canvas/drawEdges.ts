@@ -78,4 +78,13 @@ function drawEdge(
     );
     context.closePath();
     context.fill();
+
+    const xFrom = nodeList[from].x, yFrom = nodeList[from].y;
+    const xTo = nodeList[to].x, yTo = nodeList[to].y;
+    const planDistance = Math.sqrt((xFrom - xTo)*(xFrom - xTo) + (yFrom - yTo)*(yFrom - yTo));
+    context.textAlign = "center";
+    context.textBaseline = "middle"
+    context.fillStyle = "black";
+    context.fillText(`${Math.round(planDistance*100)/100}`, iCoord.newX - (xDistance/2), iCoord.newY - (yDistance/2));
+    context.textBaseline = "alphabetic"
 }

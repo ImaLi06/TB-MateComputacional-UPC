@@ -6,7 +6,8 @@ import getEdgeKey from "./helpers/getEdgeKey";
 export function findShortestPath(
     graph: React.RefObject<number[][]>,
     nodeList: Node[],
-    pathLength: React.RefObject<number|null>,
+    pathLength: number|null,
+    setPathLength: (t: number|null)=>void,
     fromTo: {from: number|null, to: number|null},
     hashGraph: React.RefObject<Map<string, Edge|null>>
 ){
@@ -42,8 +43,14 @@ export function findShortestPath(
         hashGraph.current.set(edgeKey, {pA: rInd, pB: rInd, undirected: false, selected: true});
         rInd = path[rInd];
     }
-    if(rInd != fromTo.from) pathLength.current = null;
-    else pathLength.current = Math.round(dist[fromTo.to]*100)/100;
+    if(rInd != fromTo.from){
+        if(pathLength == null) return;
+        setPathLength(null);
+    }
+    else{
+        if(pathLength == Math.round(dist[fromTo.to]*100)/100) return;
+        setPathLength(Math.round(dist[fromTo.to]*100)/100);
+    }
 }
 
 function getAdjacencyList(
