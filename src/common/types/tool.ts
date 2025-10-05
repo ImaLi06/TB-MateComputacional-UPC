@@ -1,4 +1,5 @@
 import type { draggedObj } from "./dragedObject";
+import type { Edge } from "./edge";
 import type { Node } from "./node";
 import type { Plane } from "./plane";
 import type { TempEdge } from "./tempEdge";
@@ -32,5 +33,6 @@ export interface ToolContext{
     selectedNode: number,
     tempEdge: TempEdge|null,
     setTempEdge: (t: TempEdge|null)=>void,
-    graph: React.RefObject<number[][]>
+    graph: React.RefObject<number[][]>,
+    hashGraph: React.RefObject<Map<string,Edge|null>>
 }

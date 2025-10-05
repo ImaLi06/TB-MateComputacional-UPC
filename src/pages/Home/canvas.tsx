@@ -1,6 +1,6 @@
 import type { Node } from '../../common/types/node';
 import '../styles.css'
-import { useRef, useEffect, useContext, useState, use } from 'react';
+import { useRef, useEffect, useContext, useState} from 'react';
 import drawPlane from '../../common/utils/canvas/drawPlane';
 import type { Plane } from '../../common/types/plane';
 import tools from '../../common/constants/tools';
@@ -20,6 +20,7 @@ interface CanvasProps{
     setPlane: (t: Plane)=>void;
     toolInd: number,
     graph: React.RefObject<number[][]>
+    hashGraph: React.RefObject<Map<string, Edge|null>>
 }
 
 const Canvas = (props: CanvasProps) => {
@@ -28,7 +29,7 @@ const Canvas = (props: CanvasProps) => {
     const fromTo = useContext(FromToContext);
     const [tempEdge, setTempEdge] = useState<null|TempEdge>(null);
 
-    const {nodeList, setNodeList, toolInd, plane, setPlane, graph} = props; 
+    const {nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const isDragging = useRef<draggedObj>(null)
     const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})
@@ -40,7 +41,8 @@ const Canvas = (props: CanvasProps) => {
         setNodeList: setNodeList, setSelectedNode: selectedNode.setSelectedNode, 
         selectedNode: selectedNode.selectedNode, tempEdge: tempEdge, 
         setTempEdge: setTempEdge,
-        graph: graph
+        graph: graph,
+        hashGraph: hashGraph
     }
 
     const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -65,8 +67,8 @@ const Canvas = (props: CanvasProps) => {
 
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
-        findShortestPath(graph, nodeList, pathLength, fromTo.fromTo)
-        drawPlane(nodeList, plane, context, selectedNode.selectedNode, tempEdge, graph);
+        findShortestPath(graph, nodeList, pathLength, fromTo.fromTo, hashGraph)
+        drawPlane(nodeList, plane, context, selectedNode.selectedNode, tempEdge, graph, hashGraph.current);
     }, [nodeList, plane, selectedNode, tempEdge]) 
 
     return <canvas ref={canvasRef} 

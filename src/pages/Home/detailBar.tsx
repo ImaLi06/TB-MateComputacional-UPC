@@ -78,7 +78,7 @@ function GraphDetails(props: DeatilBarProps){
             </div>
             <div className={styles.answer}>
                 <h3>Camino más corto</h3>
-                <h1>{pathLength.current ?? "Null"}u</h1>
+                <h1>{pathLength.current? `${pathLength.current}u` : "Null"}</h1>
                 <h4>N° caminos: 2</h4>
             </div>
             <button className={styles.randomButton}>Generar aleatoriamente</button>

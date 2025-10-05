@@ -1,11 +1,14 @@
+import type { Edge } from "../types/edge";
 import type { Node } from "../types/node";
 import { PriorityQueue } from "../types/priorityQueue";
+import getEdgeKey from "./helpers/getEdgeKey";
 
 export function findShortestPath(
     graph: React.RefObject<number[][]>,
     nodeList: Node[],
     pathLength: React.RefObject<number|null>,
-    fromTo: {from: number|null, to: number|null}
+    fromTo: {from: number|null, to: number|null},
+    hashGraph: React.RefObject<Map<string, Edge|null>>
 ){
     if(fromTo.from == null || fromTo.to == null) return;
     const nNodes = graph.current.length;
@@ -18,10 +21,13 @@ export function findShortestPath(
     queue.push(0, [0, fromTo.from]);
     dist[fromTo.from] = 0;
 
+    let edgeKey = "";
     while(!queue.isEmpty()){
         const cPair = queue.pop();
 
         for(const [ind, val] of adjList[cPair[1]]){
+            edgeKey = getEdgeKey(cPair[1], ind);
+            hashGraph.current.set(edgeKey, {pA: cPair[1], pB: ind, undirected: false, selected: false});
             if(dist[ind] > dist[cPair[1]]+val){
                 dist[ind] = dist[cPair[1]]+val;
                 path[ind] = cPair[1];
@@ -30,8 +36,14 @@ export function findShortestPath(
         }
     }
 
-    const rInd = fromTo.to;
-    pathLength.current = Math.round(dist[fromTo.to]*100)/100;
+    let rInd = fromTo.to;
+    while(rInd != fromTo.from && path[rInd] != -1){
+        edgeKey = getEdgeKey(path[rInd], rInd);
+        hashGraph.current.set(edgeKey, {pA: rInd, pB: rInd, undirected: false, selected: true});
+        rInd = path[rInd];
+    }
+    if(rInd != fromTo.from) pathLength.current = null;
+    else pathLength.current = Math.round(dist[fromTo.to]*100)/100;
 }
 
 function getAdjacencyList(

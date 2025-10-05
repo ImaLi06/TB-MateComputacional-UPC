@@ -1,7 +1,7 @@
-import type { Edge } from "../types/edge";
 import type { ToolContext } from "../types/tool";
 import detectNodeCollision from "./helpers/detectNodeCollision";
 import getCanvasCoord from "./helpers/getCanvasCoord";
+import getEdgeKey from "./helpers/getEdgeKey";
 import getPlaneCoord from "./helpers/getPlaneCoord";
 
 export function activateEdgeBuilding(context: ToolContext){
@@ -31,7 +31,7 @@ export function buildEdge(context: ToolContext){
 }
 
 export function deactivateEdgeBuilding(context: ToolContext){
-    const {isDraggin, setTempEdge, nodeList, tempEdge, plane, graph} = context;
+    const {isDraggin, setTempEdge, nodeList, tempEdge, plane, graph, hashGraph} = context;
     if(tempEdge == null) return;
 
     isDraggin.current = null;
@@ -63,6 +63,10 @@ export function deactivateEdgeBuilding(context: ToolContext){
         }
     }
 
-    if(nodeSelected) graph.current[from].push(to);
+    if(nodeSelected){
+        graph.current[from].push(to);
+        const edgeKey = getEdgeKey(from, to);
+        hashGraph.current.set(edgeKey, {pA: from, pB: to, selected: false, undirected: false});
+    }
     setTempEdge(null);
 }

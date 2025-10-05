@@ -15,10 +15,11 @@ export default function drawPlane(
     context: CanvasRenderingContext2D,
     selectedNode: number,
     tempEdge: TempEdge|null,
-    graph: React.RefObject<number[][]>
+    graph: React.RefObject<number[][]>,
+    hashGraph: Map<string, Edge|null>
 ){
     drawCoord(context, plane);
-    drawEdges(graph, context, nodeList, plane);
+    drawEdges(graph, context, nodeList, plane, hashGraph);
     drawTempEdge(context, tempEdge, plane);
     drawNodes(nodeList, plane, context, selectedNode);
 }
