@@ -19,7 +19,7 @@ interface CanvasProps{
     plane: Plane;
     setPlane: (t: Plane)=>void;
     toolInd: number,
-    graph: React.RefObject<Edge[][]>
+    graph: React.RefObject<number[][]>
 }
 
 const Canvas = (props: CanvasProps) => {

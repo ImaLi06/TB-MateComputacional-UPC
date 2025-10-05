@@ -1,17 +1,16 @@
-import type { Edge } from "../../types/edge";
 import type { Node } from "../../types/node";
 import type { Plane } from "../../types/plane";
 import getCanvasCoord from "../helpers/getCanvasCoord";
 
 export default function drawEdges(
-    graph: React.RefObject<Edge[][]>,
+    graph: React.RefObject<number[][]>,
     context: CanvasRenderingContext2D,
     nodeList: Node[],
     plane: Plane
 ){
-    for(const nodeInd of graph.current){
-        for(const edge of nodeInd){
-            drawEdge(context, plane, edge, nodeList);
+    for(let ind = 0; ind < graph.current.length; ind++){
+        for(const dest of graph.current[ind]){
+            drawEdge(context, plane, ind, dest, nodeList);
         }
     }
 }
@@ -19,11 +18,12 @@ export default function drawEdges(
 function drawEdge(
     context: CanvasRenderingContext2D,
     plane: Plane,
-    edge: Edge,
+    from: number,
+    to: number,
     nodeList: Node[]
 ){
-    const iCoord = getCanvasCoord(plane, {x: nodeList[edge.pA].x, y: nodeList[edge.pA].y});
-    const fCoord = getCanvasCoord(plane, {x: nodeList[edge.pB].x, y: nodeList[edge.pB].y});
+    const iCoord = getCanvasCoord(plane, {x: nodeList[from].x, y: nodeList[from].y});
+    const fCoord = getCanvasCoord(plane, {x: nodeList[to].x, y: nodeList[to].y});
     const headLength = 15;
     const dx = fCoord.newX - iCoord.newX;
     const dy = fCoord.newY - iCoord.newY;

@@ -15,7 +15,7 @@ export default function drawPlane(
     context: CanvasRenderingContext2D,
     selectedNode: number,
     tempEdge: TempEdge|null,
-    graph: React.RefObject<Edge[][]>
+    graph: React.RefObject<number[][]>
 ){
     drawCoord(context, plane);
     drawEdges(graph, context, nodeList, plane);

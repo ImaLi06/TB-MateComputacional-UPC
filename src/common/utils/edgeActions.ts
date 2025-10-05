@@ -37,7 +37,8 @@ export function deactivateEdgeBuilding(context: ToolContext){
     isDraggin.current = null;
 
     let nodeSelected = false;
-    let newEdge: Edge = {pA: -1, pB: -1, undirected: false, selected: false};
+    let from = -1;
+    let to = -1;
     let canvasCoord;
     for(let i = 0; i < nodeList.length; i++){
         canvasCoord = getCanvasCoord(plane, {x: tempEdge.ix, y: tempEdge.iy});
@@ -45,7 +46,7 @@ export function deactivateEdgeBuilding(context: ToolContext){
             detectNodeCollision({x: canvasCoord.newX, y: canvasCoord.newY}, nodeList[i], plane)
             && !nodeSelected
         ){
-            newEdge = {...newEdge, pA: i};
+            from = i;
             nodeSelected = true;
         }
     }
@@ -55,13 +56,13 @@ export function deactivateEdgeBuilding(context: ToolContext){
         canvasCoord = getCanvasCoord(plane, {x: tempEdge.fx, y: tempEdge.fy});
         if(
             detectNodeCollision({x: canvasCoord.newX,y: canvasCoord.newY}, nodeList[i], plane)
-            && !nodeSelected && i != newEdge.pA
+            && !nodeSelected && i != from
         ){
-            newEdge = {...newEdge, pB: i};
+            to = i;
             nodeSelected = true;
         }
     }
 
-    if(nodeSelected) graph.current[newEdge.pA].push(newEdge);
+    if(nodeSelected) graph.current[from].push(to);
     setTempEdge(null);
 }

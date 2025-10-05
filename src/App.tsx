@@ -6,7 +6,6 @@ import type { Plane } from './common/types/plane';
 import Canvas from './pages/Home/canvas';
 import type { Node } from './common/types/node';
 import { SelectedNodeContext } from './common/contexts/selectedNodeHook';
-import type { Edge } from './common/types/edge';
 import { FromToContext, type FromTo } from './common/contexts/fromToContext';
 import { PathLenghtContext } from './common/contexts/pathLenghtContext';
 
@@ -15,7 +14,7 @@ function App() {
   const [nodeList, setNodeList] = useState<Node[]>([]);
   const [selectedNode, setSelectedNode] = useState(-1);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
-  const graph = useRef<Edge[][]>([]);
+  const graph = useRef<number[][]>([]);
   const hashGraph = useRef<Map<string, boolean>>(new Map);
   const [fromTo, setFromTo] = useState<FromTo>({from:null, to:null});
   const pathLenght = useRef<number|null>(null);
