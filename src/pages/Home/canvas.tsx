@@ -1,6 +1,6 @@
 import type { NodeList } from '../../common/types/node';
 import '../styles.css'
-import { useRef, useEffect, useContext, useState} from 'react';
+import { useRef, useEffect, useContext} from 'react';
 import drawPlane from '../../common/utils/canvas/drawPlane';
 import type { Plane } from '../../common/types/plane';
 import tools from '../../common/constants/tools';
@@ -19,16 +19,17 @@ interface CanvasProps{
     setPlane: (t: Plane)=>void;
     toolInd: number,
     graph: React.RefObject<Array<number[]|null>>,
-    hashGraph: React.RefObject<Map<string, Edge|null>>
+    hashGraph: React.RefObject<Map<string, Edge|null>>,
+    tempEdge: null|TempEdge,
+    setTempEdge: (t: null|TempEdge)=>void;
 }
 
 const Canvas = (props: CanvasProps) => {
     const selectedNode = useContext(SelectedNodeContext);
     const pathLenght = useContext(PathLenghtContext);
     const fromTo = useContext(FromToContext);
-    const [tempEdge, setTempEdge] = useState<null|TempEdge>(null);
 
-    const {nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph} = props; 
+    const {nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph, tempEdge, setTempEdge} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const isDragging = useRef<draggedObj>(null)
     const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})

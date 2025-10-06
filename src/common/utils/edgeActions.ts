@@ -1,4 +1,5 @@
 import type { ToolContext } from "../types/tool";
+import { findShortestPath } from "./dijkstra";
 import detectNodeCollision from "./helpers/detectNodeCollision";
 import getCanvasCoord from "./helpers/getCanvasCoord";
 import getEdgeKey from "./helpers/getEdgeKey";
@@ -32,7 +33,7 @@ export function buildEdge(context: ToolContext){
 }
 
 export function deactivateEdgeBuilding(context: ToolContext){
-    const {isDraggin, setTempEdge, nodeList, tempEdge, plane, graph, hashGraph} = context;
+    const {isDraggin, setTempEdge, nodeList, tempEdge, plane, graph, hashGraph, pathLenght, fromTo} = context;
     if(tempEdge == null) return;
 
     isDraggin.current = null;
@@ -70,6 +71,7 @@ export function deactivateEdgeBuilding(context: ToolContext){
         graph.current[from]!.push(to);
         const edgeKey = getEdgeKey(from, to);
         hashGraph.current.set(edgeKey, {pA: from, pB: to, selected: false, undirected: false});
+        findShortestPath(graph, nodeList, pathLenght, fromTo, hashGraph);
     }
     setTempEdge(null);
 }
