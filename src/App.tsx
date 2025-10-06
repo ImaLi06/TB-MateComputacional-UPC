@@ -44,7 +44,9 @@ function App() {
         toolInd={tool} graph={graph}
         hashGraph={hashGraph}
         />
-        <DetailBar nodeList={nodeList}/>
+        <DetailBar nodeList={nodeList} hashGraph={hashGraph}
+        graph={graph}
+        />
       </PathLenghtContext>
       </FromToContext>
       </SelectedNodeContext>

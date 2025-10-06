@@ -6,17 +6,20 @@ import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook'
 import { FromToContext } from '../../common/contexts/fromToContext'
 import type { NodeList } from '../../common/types/node'
 import { PathLenghtContext } from '../../common/contexts/pathLenghtContext'
+import { findShortestPath } from '../../common/utils/dijkstra'
+import type { Edge } from '../../common/types/edge'
 
-interface DeatilBarProps{
-    nodeList: NodeList
+interface DetailBarProps{
+    nodeList: NodeList,
+    graph: React.RefObject<Array<number[]|null>>,
+    hashGraph: React.RefObject<Map<string, Edge|null>>,
 }
 
-export default function DetailBar(props: DeatilBarProps){
-    const {nodeList} = props;
-    return(
+export default function DetailBar(props: DetailBarProps){
+   return(
         <div className={`container ${styles.detailBar}`}>
             <NodeDetails/>
-            <GraphDetails nodeList={nodeList}/>
+            <GraphDetails {...props}/>
         </div>
     )
 }
@@ -47,14 +50,16 @@ function NodeDetails(){
     )
 }
 
-function GraphDetails(props: DeatilBarProps){
+function GraphDetails(props: DetailBarProps){
     const pathLength = useContext(PathLenghtContext);
     const context = useContext(FromToContext);
     const { fromTo, setFromTo } = context;
 
-    const { nodeList } = props;
+    const { nodeList, graph, hashGraph} = props;
     const handleChange = (key: "from" | "to") => (e: React.ChangeEvent<HTMLSelectElement>) => {
-        setFromTo({...fromTo, [key]: e.target.value});
+        const newFromTo = {...fromTo, [key]: e.target.value};
+        setFromTo(newFromTo);
+        findShortestPath(graph, nodeList, pathLength, newFromTo, hashGraph)
     };
 
     return(

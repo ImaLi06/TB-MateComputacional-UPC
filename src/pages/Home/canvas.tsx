@@ -1,4 +1,4 @@
-import type { Node, NodeList } from '../../common/types/node';
+import type { NodeList } from '../../common/types/node';
 import '../styles.css'
 import { useRef, useEffect, useContext, useState} from 'react';
 import drawPlane from '../../common/utils/canvas/drawPlane';
@@ -9,9 +9,6 @@ import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook';
 import type { TempEdge } from '../../common/types/tempEdge';
 import type { draggedObj } from '../../common/types/dragedObject';
 import type { Edge } from '../../common/types/edge';
-import { findShortestPath } from '../../common/utils/dijkstra';
-import { PathLenghtContext } from '../../common/contexts/pathLenghtContext';
-import { FromToContext } from '../../common/contexts/fromToContext';
 
 interface CanvasProps{
     nodeList: NodeList;
@@ -25,8 +22,6 @@ interface CanvasProps{
 
 const Canvas = (props: CanvasProps) => {
     const selectedNode = useContext(SelectedNodeContext);
-    const pathLength = useContext(PathLenghtContext);
-    const fromTo = useContext(FromToContext);
     const [tempEdge, setTempEdge] = useState<null|TempEdge>(null);
 
     const {nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph} = props; 
@@ -66,7 +61,6 @@ const Canvas = (props: CanvasProps) => {
 
         const context = setupFullScreenCanvas(canvas)
         if(!context) return;
-        findShortestPath(graph, nodeList, pathLength, fromTo.fromTo, hashGraph)
         drawPlane(nodeList, plane, context, selectedNode.selectedNode, tempEdge, graph, hashGraph.current);
     }, [nodeList, plane, selectedNode, tempEdge]) 
 

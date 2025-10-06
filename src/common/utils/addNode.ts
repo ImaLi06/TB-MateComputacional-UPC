@@ -18,4 +18,5 @@ export default function addNode(context: ToolContext){
 
     graph.current.push([]);
     setNodeList([...nodeList, {x:dx, y:dy,r:10}]);
+    
 }
