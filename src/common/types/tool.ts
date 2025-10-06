@@ -1,3 +1,4 @@
+import type { FromTo } from "../contexts/fromToContext";
 import type { draggedObj } from "./dragedObject";
 import type { Edge } from "./edge";
 import type { Node, NodeList } from "./node";
@@ -34,5 +35,7 @@ export interface ToolContext{
     tempEdge: TempEdge|null,
     setTempEdge: (t: TempEdge|null)=>void,
     graph: React.RefObject<Array<number[]|null>>,
-    hashGraph: React.RefObject<Map<string,Edge|null>>
+    hashGraph: React.RefObject<Map<string,Edge|null>>,
+    pathLenght: React.RefObject<number|null>,
+    fromTo: FromTo
 }

@@ -9,6 +9,8 @@ import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook';
 import type { TempEdge } from '../../common/types/tempEdge';
 import type { draggedObj } from '../../common/types/dragedObject';
 import type { Edge } from '../../common/types/edge';
+import { PathLenghtContext } from '../../common/contexts/pathLenghtContext';
+import { FromToContext } from '../../common/contexts/fromToContext';
 
 interface CanvasProps{
     nodeList: NodeList;
@@ -22,6 +24,8 @@ interface CanvasProps{
 
 const Canvas = (props: CanvasProps) => {
     const selectedNode = useContext(SelectedNodeContext);
+    const pathLenght = useContext(PathLenghtContext);
+    const fromTo = useContext(FromToContext);
     const [tempEdge, setTempEdge] = useState<null|TempEdge>(null);
 
     const {nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph} = props; 
@@ -37,7 +41,9 @@ const Canvas = (props: CanvasProps) => {
         selectedNode: selectedNode.selectedNode, tempEdge: tempEdge, 
         setTempEdge: setTempEdge,
         graph: graph,
-        hashGraph: hashGraph
+        hashGraph: hashGraph,
+        pathLenght: pathLenght,
+        fromTo: fromTo.fromTo
     }
 
     const handleClick = () => {

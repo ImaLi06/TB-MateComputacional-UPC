@@ -1,6 +1,7 @@
 import { gridSize } from "../constants/planeGrid";
 import type { Node } from "../types/node";
 import type { ToolContext } from "../types/tool";
+import { findShortestPath } from "./dijkstra";
 import getCanvasCoord from "./helpers/getCanvasCoord";
 import getPlaneCoord from "./helpers/getPlaneCoord";
 
@@ -38,7 +39,8 @@ export function deactivateDrag(context: ToolContext){
 }
 
 export function moveCameraOrNode(context: ToolContext){
-    const {isDraggin, e, ePos, selectedNode, nodeList, plane, setNodeList, setPlane} = context;
+    const {isDraggin, e, ePos, selectedNode, nodeList, plane, setNodeList, setPlane, 
+        hashGraph, graph, pathLenght, fromTo} = context;
 
     if(isDraggin.current == null) return;
 
@@ -46,10 +48,14 @@ export function moveCameraOrNode(context: ToolContext){
     const dy = e.pageY - ePos.current.y;
     const ind = selectedNode;
     const updateNodeList = (newX : number, newY: number) => {
-        return nodeList.map((val: Node|null, index: number)=>{
+        const newNodeList = nodeList.map((val: Node|null, index: number)=>{
             if(index == ind) return {...val!, x: newX, y: newY};
             else return val!;
         })
+
+        findShortestPath(graph, newNodeList, pathLenght, fromTo, hashGraph);
+
+        return newNodeList
     }
 
     if(isDraggin.current == "node"){
