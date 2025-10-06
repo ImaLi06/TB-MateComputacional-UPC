@@ -6,6 +6,16 @@ export default function addNode(context: ToolContext){
     if(e.button == 2) return;
 
     const {dx, dy} = getPlaneCoord(plane, {x: e.pageX, y: e.pageY});
+    const newNodeList = [...nodeList];
+    for(let i = 0; i < nodeList.length; i++){
+        if(nodeList[i] == null){
+            graph.current[i] = [];
+            newNodeList[i] = {x:dx, y:dy,r:10};
+            setNodeList(newNodeList);
+            return;
+        }
+    }
+
     graph.current.push([]);
     setNodeList([...nodeList, {x:dx, y:dy,r:10}]);
 }
