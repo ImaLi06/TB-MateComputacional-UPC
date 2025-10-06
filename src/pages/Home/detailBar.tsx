@@ -70,14 +70,14 @@ function GraphDetails(props: DetailBarProps){
                     <label htmlFor="start">Inicio:  </label>
                     <select id="start" name="start" onChange={handleChange("from")} value={fromTo.from??"-1"}>
                     <option value="-">-</option>
-                    {nodeList.map((_, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
+                    {nodeList.map((node, ind) => node != null ? <option key={ind} value={ind}>{ind + 1}</option> : null)}
                     </select>
                 </div>
                 <div>
                     <label htmlFor="end">Final:  </label>
                     <select id="end" name="end" onChange={handleChange("to")} value={fromTo.to??"-1"}>
                     <option value="-">-</option>
-                    {nodeList.map((_, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
+                    {nodeList.map((node, ind) => node != null ? <option key={ind} value={ind}>{ind + 1}</option> : null)}
                     </select>
                 </div>
             </div>
