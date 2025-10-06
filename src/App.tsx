@@ -18,7 +18,7 @@ function App() {
   const graph = useRef<number[][]>([]);
   const hashGraph = useRef<Map<string, Edge|null>>(new Map);
   const [fromTo, setFromTo] = useState<FromTo>({from:null, to:null});
-  const [pathLength, setPathLength] = useState<number|null>(null)
+  const pathLength = useRef<number|null>(null)
 
   useEffect(() => {
     const handler = (e: WheelEvent) => {
@@ -37,7 +37,7 @@ function App() {
       <ToolBar sTool={tool} setTool={setTool}/>
       <SelectedNodeContext value={{selectedNode, setSelectedNode}}>
       <FromToContext value={{fromTo, setFromTo}}>
-      <PathLenghtContext value={{pathLength, setPathLength}}>
+      <PathLenghtContext value={pathLength}>
         <Canvas 
         nodeList={nodeList} setNodeList={setNodeList} 
         plane={plane} setPlane={setPlane}
