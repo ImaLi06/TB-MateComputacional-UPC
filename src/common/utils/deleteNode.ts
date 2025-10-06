@@ -1,22 +1,20 @@
-import type { Node } from "../types/node";
-import type { Plane } from "../types/plane";
-import getCanvasCoord from "./helpers/getCanvasCoord";
+import type { ToolContext } from "../types/tool";
+import detectNodeCollision from "./helpers/detectNodeCollision";
 
 export default function deleteNode(
-    nodeList: Node[],
-    setNodeList: (t: Node[])=>void,
-    e: React.MouseEvent<HTMLCanvasElement>,
-    plane: Plane,
-    setSelectedNode: (t: number) => void
+    context: ToolContext
 ){
+    const {setNodeList, nodeList, plane, setSelectedNode, e} = context
     let deleted = false;
     setNodeList(
-        nodeList.filter(node=>{
-            const {newX, newY} = getCanvasCoord(plane, {x: node.x, y: node.y});
-            deleted = (e.pageX > newX + node.r || newX - node.r > e.pageX) || 
-            (e.pageY > newY + node.r || newY - node.r > e.pageY)
-            if(deleted == false) setSelectedNode(-1);
-            return deleted;
+        nodeList.map(node=>{
+            if(node == null) return null;
+            deleted = detectNodeCollision({x: e.pageX, y: e.pageY}, node, plane);
+            if(deleted){
+                setSelectedNode(-1);
+                return null;
+            }
+            return node;
         })
     )
 }

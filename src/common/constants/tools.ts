@@ -48,10 +48,10 @@ const tools: Tool[] = [
         name: "delete",
         icon: DeleteIcon,
         sicon: sDeleteIcon,
-        onClick: deleteNode,
+        onClick: ()=>{},
         onMouseDown: ()=>{},
         onMouseMove: ()=>{},
-        onMouseUp: ()=>{}
+        onMouseUp: deleteNode
     }
 ]
 
