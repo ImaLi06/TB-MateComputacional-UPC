@@ -9,9 +9,10 @@ export function activateEdgeBuilding(context: ToolContext){
 
     let nodeSelected = false;
     for(let i = 0; i < nodeList.length; i++){
-        const x = nodeList[i].x; const y = nodeList[i].y;
+        if(nodeList[i] == null) continue;
+        const x = nodeList[i]!.x; const y = nodeList[i]!.y;
         if(
-            detectNodeCollision({x:e.pageX, y: e.pageY}, nodeList[i], plane)
+            detectNodeCollision({x:e.pageX, y: e.pageY}, nodeList[i]!, plane)
             && !nodeSelected
         ){
             setTempEdge({ix:x, iy: y, fx: x, fy: y});
@@ -41,9 +42,10 @@ export function deactivateEdgeBuilding(context: ToolContext){
     let to = -1;
     let canvasCoord;
     for(let i = 0; i < nodeList.length; i++){
+        if(nodeList[i] == null) continue;
         canvasCoord = getCanvasCoord(plane, {x: tempEdge.ix, y: tempEdge.iy});
         if(
-            detectNodeCollision({x: canvasCoord.newX, y: canvasCoord.newY}, nodeList[i], plane)
+            detectNodeCollision({x: canvasCoord.newX, y: canvasCoord.newY}, nodeList[i]!, plane)
             && !nodeSelected
         ){
             from = i;
@@ -53,9 +55,10 @@ export function deactivateEdgeBuilding(context: ToolContext){
 
     nodeSelected = false;
     for(let i = 0; i < nodeList.length; i++){
+        if(nodeList[i] == null) continue;
         canvasCoord = getCanvasCoord(plane, {x: tempEdge.fx, y: tempEdge.fy});
         if(
-            detectNodeCollision({x: canvasCoord.newX,y: canvasCoord.newY}, nodeList[i], plane)
+            detectNodeCollision({x: canvasCoord.newX,y: canvasCoord.newY}, nodeList[i]!, plane)
             && !nodeSelected && i != from
         ){
             to = i;
@@ -64,7 +67,7 @@ export function deactivateEdgeBuilding(context: ToolContext){
     }
 
     if(nodeSelected){
-        graph.current[from].push(to);
+        graph.current[from]!.push(to);
         const edgeKey = getEdgeKey(from, to);
         hashGraph.current.set(edgeKey, {pA: from, pB: to, selected: false, undirected: false});
     }

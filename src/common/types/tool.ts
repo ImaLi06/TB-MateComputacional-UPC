@@ -1,6 +1,6 @@
 import type { draggedObj } from "./dragedObject";
 import type { Edge } from "./edge";
-import type { Node } from "./node";
+import type { Node, NodeList } from "./node";
 import type { Plane } from "./plane";
 import type { TempEdge } from "./tempEdge";
 
@@ -27,12 +27,12 @@ export interface ToolContext{
     setPlane: (t: Plane)=>void,
     e: React.MouseEvent<HTMLCanvasElement>,
     ePos: React.RefObject<{ x: number; y: number}>,
-    nodeList: Node[],
-    setNodeList: (t: Node[]) => void,
+    nodeList: NodeList,
+    setNodeList: (t: NodeList) => void,
     setSelectedNode: (t: number) => void,
     selectedNode: number,
     tempEdge: TempEdge|null,
     setTempEdge: (t: TempEdge|null)=>void,
-    graph: React.RefObject<number[][]>,
+    graph: React.RefObject<Array<number[]|null>>,
     hashGraph: React.RefObject<Map<string,Edge|null>>
 }

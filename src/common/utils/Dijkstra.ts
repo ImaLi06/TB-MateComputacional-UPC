@@ -1,11 +1,11 @@
 import type { Edge } from "../types/edge";
-import type { Node } from "../types/node";
+import type { Node, NodeList } from "../types/node";
 import { PriorityQueue } from "../types/priorityQueue";
 import getEdgeKey from "./helpers/getEdgeKey";
 
 export function findShortestPath(
-    graph: React.RefObject<number[][]>,
-    nodeList: Node[],
+    graph: React.RefObject<Array<number[]|null>>,
+    nodeList: NodeList,
     pathLength: React.RefObject<number|null>,
     fromTo: {from: number|null, to: number|null},
     hashGraph: React.RefObject<Map<string, Edge|null>>
@@ -48,8 +48,8 @@ export function findShortestPath(
 }
 
 function getAdjacencyList(
-    graph: number[][],
-    nodeList: Node[],
+    graph: Array<number[]|null>,
+    nodeList: NodeList,
 ){
     const adjList = Array<Array<[number, number]>>();
     function getDistance(a: Node, b: Node): number{
@@ -58,8 +58,15 @@ function getAdjacencyList(
 
     for(let i = 0; i < graph.length; i++){
         adjList.push(Array<[number, number]>());
-        for(let j = 0; j < graph[i].length; j++){
-            adjList[i].push([graph[i][j], getDistance(nodeList[i], nodeList[graph[i][j]])])
+
+        const node = nodeList[i];
+        const g = graph[i];
+        if(node == null || g == null) continue;
+
+        for(let j = 0; j < g.length; j++){
+            const dest = nodeList[g[j]];
+            if(dest == null) continue;
+            adjList[i].push([g[j], getDistance(node, dest)])
         }
     }
 

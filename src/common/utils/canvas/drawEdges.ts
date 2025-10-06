@@ -1,18 +1,20 @@
 import type { Edge } from "../../types/edge";
-import type { Node } from "../../types/node";
+import type { NodeList } from "../../types/node";
 import type { Plane } from "../../types/plane";
 import getCanvasCoord from "../helpers/getCanvasCoord";
 import getEdgeKey from "../helpers/getEdgeKey";
 
 export default function drawEdges(
-    graph: React.RefObject<number[][]>,
+    graph: React.RefObject<Array<number[]|null>>,
     context: CanvasRenderingContext2D,
-    nodeList: Node[],
+    nodeList: NodeList,
     plane: Plane,
     hashGraph: Map<String, Edge|null>
 ){
     for(let ind = 0; ind < graph.current.length; ind++){
-        for(const dest of graph.current[ind]){
+        const g = graph.current[ind];
+        if(g == null) continue;
+        for(const dest of g){
             drawEdge(context, plane, ind, dest, nodeList, hashGraph);
         }
     }
@@ -23,13 +25,13 @@ function drawEdge(
     plane: Plane,
     from: number,
     to: number,
-    nodeList: Node[],
+    nodeList: NodeList,
     hashGraph: Map<String, Edge|null>
 ){
-    const iCoord = getCanvasCoord(plane, {x: nodeList[from].x, y: nodeList[from].y});
-    const fCoord = getCanvasCoord(plane, {x: nodeList[to].x, y: nodeList[to].y});
+    const iCoord = getCanvasCoord(plane, {x: nodeList[from]!.x, y: nodeList[from]!.y});
+    const fCoord = getCanvasCoord(plane, {x: nodeList[to]!.x, y: nodeList[to]!.y});
     const headLength = 18;
-    const r = nodeList[0].r
+    const r = nodeList[from]!.r
 
     const xDistance = iCoord.newX - fCoord.newX;
     const yDistance = iCoord.newY - fCoord.newY;
@@ -79,8 +81,8 @@ function drawEdge(
     context.closePath();
     context.fill();
 
-    const xFrom = nodeList[from].x, yFrom = nodeList[from].y;
-    const xTo = nodeList[to].x, yTo = nodeList[to].y;
+    const xFrom = nodeList[from]!.x, yFrom = nodeList[from]!.y;
+    const xTo = nodeList[to]!.x, yTo = nodeList[to]!.y;
     const planDistance = Math.sqrt((xFrom - xTo)*(xFrom - xTo) + (yFrom - yTo)*(yFrom - yTo));
     context.textAlign = "center";
     context.textBaseline = "middle"

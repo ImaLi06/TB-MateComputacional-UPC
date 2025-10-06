@@ -14,11 +14,12 @@ export function activateDrag(context: ToolContext){
     //SELECT NODE
     let nodeSelected = false;
     for(let i = nodeList.length-1; i >= 0; i--){
-        const x = nodeList[i].x; const y = nodeList[i].y;
+        if(nodeList[i] == null) continue;
+        const x = nodeList[i]!.x; const y = nodeList[i]!.y;
         const valCanvas = getCanvasCoord(plane, {x: x, y: y})
         if(
-            valCanvas.newX + nodeList[i].r >= ePos.current.x && valCanvas.newX - nodeList[i].r <= ePos.current.x &&
-            valCanvas.newY + nodeList[i].r >= ePos.current.y && valCanvas.newY - nodeList[i].r <= ePos.current.y 
+            valCanvas.newX + nodeList[i]!.r >= ePos.current.x && valCanvas.newX - nodeList[i]!.r <= ePos.current.x &&
+            valCanvas.newY + nodeList[i]!.r >= ePos.current.y && valCanvas.newY - nodeList[i]!.r <= ePos.current.y 
             && !nodeSelected
         ){
             nodeSelected = true;
@@ -45,9 +46,9 @@ export function moveCameraOrNode(context: ToolContext){
     const dy = e.pageY - ePos.current.y;
     const ind = selectedNode;
     const updateNodeList = (newX : number, newY: number) => {
-        return nodeList.map((val: Node, index: number)=>{
-            if(index == ind) return {...val, x: newX, y: newY};
-            else return val;
+        return nodeList.map((val: Node|null, index: number)=>{
+            if(index == ind) return {...val!, x: newX, y: newY};
+            else return val!;
         })
     }
 

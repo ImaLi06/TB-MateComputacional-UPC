@@ -1,15 +1,16 @@
-import type { Node } from "../../types/node";
+import type { Node, NodeList } from "../../types/node";
 import type { Plane } from "../../types/plane";
 import getCanvasCoord from "../helpers/getCanvasCoord";
 
 export default function drawNodes(
-    nodeList: Node[],
+    nodeList: NodeList,
     plane: Plane,
     context: CanvasRenderingContext2D, 
     selectedNode: number,
 ){
     for(let i = 0; i < nodeList.length; i++){
-        drawNode(nodeList[i], context, plane, i, selectedNode);
+        if(nodeList[i] == null) continue;
+        drawNode(nodeList[i]!, context, plane, i, selectedNode);
     }
 }
 

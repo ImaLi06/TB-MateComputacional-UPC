@@ -1,4 +1,4 @@
-import type { Node } from '../../common/types/node';
+import type { Node, NodeList } from '../../common/types/node';
 import '../styles.css'
 import { useRef, useEffect, useContext, useState} from 'react';
 import drawPlane from '../../common/utils/canvas/drawPlane';
@@ -14,12 +14,12 @@ import { PathLenghtContext } from '../../common/contexts/pathLenghtContext';
 import { FromToContext } from '../../common/contexts/fromToContext';
 
 interface CanvasProps{
-    nodeList: Node[];
-    setNodeList: (t: Node[])=>void;
+    nodeList: NodeList;
+    setNodeList: (t: NodeList)=>void;
     plane: Plane;
     setPlane: (t: Plane)=>void;
     toolInd: number,
-    graph: React.RefObject<number[][]>
+    graph: React.RefObject<Array<number[]|null>>,
     hashGraph: React.RefObject<Map<string, Edge|null>>
 }
 
@@ -45,8 +45,7 @@ const Canvas = (props: CanvasProps) => {
         hashGraph: hashGraph
     }
 
-    const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-        tools[toolInd].onClick(nodeList, setNodeList, e, plane, selectedNode.setSelectedNode);
+    const handleClick = () => {
     }
     const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
         tools[toolInd].onMouseDown({...toolContext, e: e});

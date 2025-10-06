@@ -1,5 +1,5 @@
 import type { Edge } from "../../types/edge";
-import type { Node } from "../../types/node";
+import type { Node, NodeList } from "../../types/node";
 import type { Plane } from "../../types/plane";
 import type { TempEdge } from "../../types/tempEdge";
 import drawAxes from "./drawAxes";
@@ -10,12 +10,12 @@ import drawTempEdge from "./drawTempEdge";
 
 
 export default function drawPlane(
-    nodeList: Node[],
+    nodeList: NodeList,
     plane: Plane,
     context: CanvasRenderingContext2D,
     selectedNode: number,
     tempEdge: TempEdge|null,
-    graph: React.RefObject<number[][]>,
+    graph: React.RefObject<Array<number[]|null>>,
     hashGraph: Map<string, Edge|null>
 ){
     drawCoord(context, plane);

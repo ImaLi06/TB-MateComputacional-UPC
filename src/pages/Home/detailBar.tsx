@@ -4,11 +4,11 @@ import TextField from '../../components/textField'
 import { useContext } from 'react'
 import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook'
 import { FromToContext } from '../../common/contexts/fromToContext'
-import type { Node } from '../../common/types/node'
+import type { NodeList } from '../../common/types/node'
 import { PathLenghtContext } from '../../common/contexts/pathLenghtContext'
 
 interface DeatilBarProps{
-    nodeList: Node[]
+    nodeList: NodeList
 }
 
 export default function DetailBar(props: DeatilBarProps){
@@ -65,14 +65,14 @@ function GraphDetails(props: DeatilBarProps){
                     <label htmlFor="start">Inicio:  </label>
                     <select id="start" name="start" onChange={handleChange("from")} value={fromTo.from??"-1"}>
                     <option value="-">-</option>
-                    {nodeList.map((node, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
+                    {nodeList.map((_, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
                     </select>
                 </div>
                 <div>
                     <label htmlFor="end">Final:  </label>
                     <select id="end" name="end" onChange={handleChange("to")} value={fromTo.to??"-1"}>
                     <option value="-">-</option>
-                    {nodeList.map((node, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
+                    {nodeList.map((_, ind) => <option key={ind} value={ind}>{ind+1}</option>)}
                     </select>
                 </div>
             </div>
