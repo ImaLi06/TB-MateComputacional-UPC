@@ -1,6 +1,7 @@
 import type { Edge } from "../types/edge";
 import type { Node, NodeList } from "../types/node";
 import { PriorityQueue } from "../types/priorityQueue";
+import getDistance from "./helpers/getDistance";
 import getEdgeKey from "./helpers/getEdgeKey";
 
 export function findShortestPath(
@@ -26,6 +27,7 @@ export function findShortestPath(
 
     let edgeKey = "";
 
+    //RESETEA VALORES
     for(let i = 0; i < graph.current.length; i++){
         if(graph.current[i] == null) continue;
         for(let j = 0; j < graph.current[i]!.length; j++){
@@ -33,6 +35,11 @@ export function findShortestPath(
             hashGraph.current.set(edgeKey, {pA: i, pB: graph.current[i]![j], undirected: false, selected: false});
         }
     }
+
+    for(let i = 0; i < nodeList.length; i++){
+        if(nodeList[i] != null) nodeList[i]!.label = null;
+    }
+    //
 
     while(!queue.isEmpty()){
         const cPair = queue.pop();
@@ -47,14 +54,27 @@ export function findShortestPath(
     }
 
     let rInd = fromTo.to;
+    let restDistance = Math.round(dist[fromTo.to]*100)/100;
     while(rInd != fromTo.from && path[rInd] != -1){
         edgeKey = getEdgeKey(path[rInd], rInd);
         hashGraph.current.set(edgeKey, {pA: rInd, pB: rInd, undirected: false, selected: true});
+        nodeList[rInd]!.label = `[${restDistance},${path[rInd]+1}]`;
+
+        restDistance -= getDistance(nodeList[rInd]!.x, nodeList[rInd]!.y, nodeList[path[rInd]]!.x, nodeList[path[rInd]]!.y);
+        restDistance = Math.round(restDistance*100)/100;
         rInd = path[rInd];
     }
     
-    if(rInd == fromTo.from) pathLength.current = Math.round(dist[fromTo.to]*100)/100
-    else pathLength.current = null
+    if(rInd == fromTo.from){
+        pathLength.current = Math.round(dist[fromTo.to]*100)/100
+        nodeList[rInd]!.label = "[0,-]";
+    }
+    else {
+        for(let i = 0; i < nodeList.length; i++){
+            if(nodeList[i] != null) nodeList[i]!.label = null;
+        }
+        pathLength.current = null
+    }
 }
 
 function getAdjacencyList(

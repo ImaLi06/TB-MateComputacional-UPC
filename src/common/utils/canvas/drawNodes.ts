@@ -39,4 +39,12 @@ function drawNode(
         context.arc(canvasCoord.newX, canvasCoord.newY, node.r, 0, Math.PI * 2, true);
         context.stroke();
     }
+
+
+    if(node.label != null){
+        context.font = "10px Arial";
+        context.textAlign = "center";
+        context.fillStyle = "#fe0000ff";
+        context.fillText(`${node.label}`, canvasCoord.newX, canvasCoord.newY - 15);
+    }
 }

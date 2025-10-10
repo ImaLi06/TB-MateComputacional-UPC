@@ -10,13 +10,13 @@ export default function addNode(context: ToolContext){
     for(let i = 0; i < nodeList.length; i++){
         if(nodeList[i] == null){
             graph.current[i] = [];
-            newNodeList[i] = {x:dx, y:dy,r:10};
+            newNodeList[i] = {x:dx, y:dy,r:10, label: null};
             setNodeList(newNodeList);
             return;
         }
     }
 
     graph.current.push([]);
-    setNodeList([...nodeList, {x:dx, y:dy,r:10}]);
+    setNodeList([...nodeList, {x:dx, y:dy,r:10,label:null}]);
     
 }
