@@ -37,5 +37,6 @@ export interface ToolContext{
     graph: React.RefObject<Array<number[]|null>>,
     hashGraph: React.RefObject<Map<string,Edge|null>>,
     pathLenght: React.RefObject<number|null>,
-    fromTo: FromTo
+    fromTo: FromTo,
+    setFromTo: (t: FromTo)=>void;
 }

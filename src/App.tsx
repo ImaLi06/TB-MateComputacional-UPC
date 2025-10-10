@@ -45,7 +45,7 @@ function App() {
         plane={plane} setPlane={setPlane}
         toolInd={tool} graph={graph}
         hashGraph={hashGraph} tempEdge={tempEdge}
-        setTempEdge={setTempEdge}
+        setTempEdge={setTempEdge} setFromTo={setFromTo}
         />
         <DetailBar nodeList={nodeList} hashGraph={hashGraph}
         graph={graph}

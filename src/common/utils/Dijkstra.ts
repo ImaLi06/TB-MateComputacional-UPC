@@ -10,7 +10,10 @@ export function findShortestPath(
     fromTo: {from: number|null, to: number|null},
     hashGraph: React.RefObject<Map<string, Edge|null>>
 ){
-    if(fromTo.from == null || fromTo.to == null) return;
+    if(fromTo.from == null || fromTo.to == null){
+        pathLength.current = null;
+        return;
+    }
     const nNodes = graph.current.length;
 
     const queue = new PriorityQueue<[number, number]>()
@@ -22,12 +25,19 @@ export function findShortestPath(
     dist[fromTo.from] = 0;
 
     let edgeKey = "";
+
+    for(let i = 0; i < graph.current.length; i++){
+        if(graph.current[i] == null) continue;
+        for(let j = 0; j < graph.current[i]!.length; j++){
+            edgeKey = getEdgeKey(i, graph.current[i]![j]);
+            hashGraph.current.set(edgeKey, {pA: i, pB: graph.current[i]![j], undirected: false, selected: false});
+        }
+    }
+
     while(!queue.isEmpty()){
         const cPair = queue.pop();
 
         for(const [ind, val] of adjList[cPair[1]]){
-            edgeKey = getEdgeKey(cPair[1], ind);
-            hashGraph.current.set(edgeKey, {pA: cPair[1], pB: ind, undirected: false, selected: false});
             if(dist[ind] > dist[cPair[1]]+val){
                 dist[ind] = dist[cPair[1]]+val;
                 path[ind] = cPair[1];

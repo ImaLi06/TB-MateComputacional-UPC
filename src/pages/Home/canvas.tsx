@@ -10,7 +10,7 @@ import type { TempEdge } from '../../common/types/tempEdge';
 import type { draggedObj } from '../../common/types/dragedObject';
 import type { Edge } from '../../common/types/edge';
 import { PathLenghtContext } from '../../common/contexts/pathLenghtContext';
-import { FromToContext } from '../../common/contexts/fromToContext';
+import { FromToContext, type FromTo } from '../../common/contexts/fromToContext';
 
 interface CanvasProps{
     nodeList: NodeList;
@@ -22,6 +22,7 @@ interface CanvasProps{
     hashGraph: React.RefObject<Map<string, Edge|null>>,
     tempEdge: null|TempEdge,
     setTempEdge: (t: null|TempEdge)=>void;
+    setFromTo: (t: FromTo)=>void;
 }
 
 const Canvas = (props: CanvasProps) => {
@@ -29,7 +30,7 @@ const Canvas = (props: CanvasProps) => {
     const pathLenght = useContext(PathLenghtContext);
     const fromTo = useContext(FromToContext);
 
-    const {nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph, tempEdge, setTempEdge} = props; 
+    const {nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph, tempEdge, setTempEdge, setFromTo} = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const isDragging = useRef<draggedObj>(null)
     const lastMouse = useRef<{x: number, y: number}>({x: 0, y: 0})
@@ -44,7 +45,8 @@ const Canvas = (props: CanvasProps) => {
         graph: graph,
         hashGraph: hashGraph,
         pathLenght: pathLenght,
-        fromTo: fromTo.fromTo
+        fromTo: fromTo.fromTo,
+        setFromTo: setFromTo,
     }
 
     const handleClick = () => {
