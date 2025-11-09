@@ -1,7 +1,6 @@
 import type { Edge } from "../types/edge";
 import type { Node, NodeList } from "../types/node";
 import { PriorityQueue } from "../types/priorityQueue";
-import getDistance from "./helpers/getDistance";
 import getEdgeKey from "./helpers/getEdgeKey";
 
 export function findShortestPath(
@@ -20,7 +19,7 @@ export function findShortestPath(
     const queue = new PriorityQueue<[number, number]>()
     const adjList = getAdjacencyList(graph.current, nodeList);
     const path = Array<number>(nNodes).fill(-1);
-    const dist = Array<number>(nNodes).fill(Number.MAX_SAFE_INTEGER);
+    const dist = Array<number>(nNodes).fill(-1);
 
     queue.push(0, [0, fromTo.from]);
     dist[fromTo.from] = 0;
@@ -45,7 +44,7 @@ export function findShortestPath(
         const cPair = queue.pop();
 
         for(const [ind, val] of adjList[cPair[1]]){
-            if(dist[ind] > dist[cPair[1]]+val){
+            if(dist[ind] > dist[cPair[1]]+val || dist[ind] == -1){
                 dist[ind] = dist[cPair[1]]+val;
                 path[ind] = cPair[1];
                 queue.push(dist[ind], [dist[ind], ind]);
@@ -53,26 +52,22 @@ export function findShortestPath(
         }
     }
 
+    for(let i = 0; i < path.length; i++){
+        nodeList[i]!.label = `[${dist[i] == -1 ? '-' : (Math.round(dist[i]*100)/100)}, ${path[i] == -1 ? '-' : path[i]+1}]`;
+    }
+
     let rInd = fromTo.to;
-    let restDistance = Math.round(dist[fromTo.to]*100)/100;
     while(rInd != fromTo.from && path[rInd] != -1){
         edgeKey = getEdgeKey(path[rInd], rInd);
         hashGraph.current.set(edgeKey, {pA: rInd, pB: rInd, undirected: false, selected: true});
-        nodeList[rInd]!.label = `[${restDistance},${path[rInd]+1}]`;
-
-        restDistance -= getDistance(nodeList[rInd]!.x, nodeList[rInd]!.y, nodeList[path[rInd]]!.x, nodeList[path[rInd]]!.y);
-        restDistance = Math.round(restDistance*100)/100;
         rInd = path[rInd];
     }
-    
+
     if(rInd == fromTo.from){
         pathLength.current = Math.round(dist[fromTo.to]*100)/100
         nodeList[rInd]!.label = "[0,-]";
     }
     else {
-        for(let i = 0; i < nodeList.length; i++){
-            if(nodeList[i] != null) nodeList[i]!.label = null;
-        }
         pathLength.current = null
     }
 }
