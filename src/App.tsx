@@ -10,9 +10,11 @@ import { FromToContext, type FromTo } from './common/contexts/fromToContext';
 import { PathLenghtContext } from './common/contexts/pathLenghtContext';
 import type { Edge } from './common/types/edge';
 import type { TempEdge } from './common/types/tempEdge';
+import RandomGraphDialog from './pages/Home/randomGraphDialog';
 
 function App() {
   const [tool, setTool] = useState(0);
+  const [rdmGraphOpen, setRdmGraphOpen] = useState(false);
   const [nodeList, setNodeList] = useState<NodeList>([]);
   const [selectedNode, setSelectedNode] = useState(-1);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
@@ -36,6 +38,7 @@ function App() {
 
   return (
     <>
+      {rdmGraphOpen && (<RandomGraphDialog setRdmGraphOpen={setRdmGraphOpen}/>)}
       <ToolBar sTool={tool} setTool={setTool}/>
       <SelectedNodeContext value={{selectedNode, setSelectedNode}}>
       <FromToContext value={{fromTo, setFromTo}}>
@@ -47,8 +50,9 @@ function App() {
         hashGraph={hashGraph} tempEdge={tempEdge}
         setTempEdge={setTempEdge} setFromTo={setFromTo}
         />
-        <DetailBar nodeList={nodeList} hashGraph={hashGraph}
-        graph={graph}
+        <DetailBar 
+        nodeList={nodeList} hashGraph={hashGraph}
+        graph={graph} setRdmGraphOpen={setRdmGraphOpen}
         />
       </PathLenghtContext>
       </FromToContext>

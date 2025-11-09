@@ -1,0 +1,60 @@
+.body{
+    position: absolute;
+    width: 300px;
+    height: 280px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -60%);
+    z-index: 3;
+    padding: 30px 40px;
+}
+
+.background{
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.603);
+    z-index: 2;
+}
+
+.body div{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.button{
+    cursor: pointer;
+    height: 30px;
+    width: 100px;
+    margin: 0 20px;
+    padding: 0 10px;
+    border-radius: 5px;
+}
+
+input[type=number] {
+    background-color: #f8f9fa;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 5px 5px;
+    margin-bottom: 20px;
+    width: 80px;
+}
+
+.cancelar{
+    color: #b32d15;
+    background-color: #f16d6d;
+    border: 3px solid #ff4141;
+}
+
+.generar{
+    color: #6EB60A;
+    background-color: #CFF895;
+    border: 3px solid #B7F068;
+}
+
+.span{
+    padding-right: 20px;
+}
+

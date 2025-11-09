@@ -13,6 +13,7 @@ interface DetailBarProps{
     nodeList: NodeList,
     graph: React.RefObject<Array<number[]|null>>,
     hashGraph: React.RefObject<Map<string, Edge|null>>,
+    setRdmGraphOpen: (t: boolean)=>void;
 }
 
 export default function DetailBar(props: DetailBarProps){
@@ -55,7 +56,7 @@ function GraphDetails(props: DetailBarProps){
     const context = useContext(FromToContext);
     const { fromTo, setFromTo } = context;
 
-    const { nodeList, graph, hashGraph} = props;
+    const { nodeList, graph, hashGraph, setRdmGraphOpen} = props;
     const handleChange = (key: "from" | "to") => (e: React.ChangeEvent<HTMLSelectElement>) => {
         const newFromTo = {...fromTo, [key]: e.target.value};
         setFromTo(newFromTo);
@@ -86,7 +87,10 @@ function GraphDetails(props: DetailBarProps){
                 <h1>{pathLength.current? `${pathLength.current}u` : "Null"}</h1>
                 <h4>N° caminos: 2</h4>
             </div>
-            <button className={styles.randomButton}>Generar aleatoriamente</button>
+            <button 
+                className={styles.randomButton}
+                onMouseDown={()=>setRdmGraphOpen(true)}
+            >Generar aleatoriamente</button>
         </div>
     )
 }
