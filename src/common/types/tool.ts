@@ -39,4 +39,6 @@ export interface ToolContext{
     pathLenght: React.RefObject<number|null>,
     fromTo: FromTo,
     setFromTo: (t: FromTo)=>void;
+    cntNodes: number;
+    setCntNodes: (t: number)=>void;
 }

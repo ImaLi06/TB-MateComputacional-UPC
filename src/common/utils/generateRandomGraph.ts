@@ -7,7 +7,8 @@ export default function generateRandomGraph(
     yMin: number, yMax: number,
     nNodes: number, graph: React.RefObject<Array<number[]|null>>,
     setNodeLIst: (t: NodeList)=>void, 
-    hashGraph: React.RefObject<Map<string, Edge|null>>
+    hashGraph: React.RefObject<Map<string, Edge|null>>,
+    setCntNodes: (t: number)=>void
 ){
     graph.current = [];
     const newNodeList: NodeList = [];
@@ -18,7 +19,7 @@ export default function generateRandomGraph(
         newNodeList.push(rndNode);
         graph.current.push([]);
 
-        const rndEdge = randomInt(0, 2);
+        const rndEdge = randomInt(1, 2);
         for(let j = 0; j < rndEdge; j++){
             const rndJ = randomInt(0, nNodes-1);
             if(rndJ == i) continue;
@@ -29,6 +30,7 @@ export default function generateRandomGraph(
     }
 
     setNodeLIst(newNodeList);
+    setCntNodes(nNodes);
 }
 
 function randomInt(min: number, max: number) {

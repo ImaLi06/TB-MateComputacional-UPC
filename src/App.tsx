@@ -17,6 +17,7 @@ function App() {
   const [rdmGraphOpen, setRdmGraphOpen] = useState(false);
   const [nodeList, setNodeList] = useState<NodeList>([]);
   const [selectedNode, setSelectedNode] = useState(-1);
+  const [cntNodes, setCntNodes] = useState(0);
   const [plane, setPlane] = useState<Plane>({zoom: 1, x: 0, y: 0});
   const graph = useRef<Array<number[]|null>>([]);
   const hashGraph = useRef<Map<string, Edge|null>>(new Map);
@@ -43,6 +44,7 @@ function App() {
           setRdmGraphOpen={setRdmGraphOpen}
           setNodeList={setNodeList}
           graph={graph} hashGraph={hashGraph}
+          setCntNodes={setCntNodes}
         />
       )}
       <ToolBar sTool={tool} setTool={setTool}/>
@@ -55,10 +57,12 @@ function App() {
         toolInd={tool} graph={graph}
         hashGraph={hashGraph} tempEdge={tempEdge}
         setTempEdge={setTempEdge} setFromTo={setFromTo}
+        setCntNodes={setCntNodes} cntNodes={cntNodes}
         />
         <DetailBar 
         nodeList={nodeList} hashGraph={hashGraph}
         graph={graph} setRdmGraphOpen={setRdmGraphOpen}
+        cntNodes={cntNodes}
         />
       </PathLenghtContext>
       </FromToContext>

@@ -1,6 +1,5 @@
 import '../styles.css'
 import styles from '../Home/detailBar.module.css'
-import TextField from '../../components/textField'
 import { useContext } from 'react'
 import { SelectedNodeContext } from '../../common/contexts/selectedNodeHook'
 import { FromToContext } from '../../common/contexts/fromToContext'
@@ -14,36 +13,43 @@ interface DetailBarProps{
     graph: React.RefObject<Array<number[]|null>>,
     hashGraph: React.RefObject<Map<string, Edge|null>>,
     setRdmGraphOpen: (t: boolean)=>void;
+    cntNodes: number;
 }
 
 export default function DetailBar(props: DetailBarProps){
    return(
         <div className={`container ${styles.detailBar}`}>
-            <NodeDetails/>
+            <NodeDetails {...props}/>
             <GraphDetails {...props}/>
         </div>
     )
 }
 
-function NodeDetails(){
+function NodeDetails(props: DetailBarProps){
+    const {nodeList} = props;
     const selectedNode = useContext(SelectedNodeContext)
+    const {cntNodes} = props;
+
     return(
         <div className={styles.nodeSection}>
             <h2 className={styles.sectionTitle}>Nodo</h2>
             <div className={styles.nNode}>
-                    <label htmlFor="nNode">N° nodo:</label>
-                    <TextField textId='nNode'/>
+                    <span>Numero de nodos: {cntNodes}</span>
             </div>
             <div className={styles.coordinates}>
-                <h3>Coordenadas</h3>
+                <h3>Coordenadas:</h3>
                 <div className={styles.xy}>
                     <div>
-                        <label htmlFor="x-coo">X:  </label>
-                        <TextField textId='x-coo'/>
+                        <span>X:  </span>
+                        <span>
+                            {nodeList[selectedNode.selectedNode]? Math.round(nodeList[selectedNode.selectedNode]!.x*100)/100 : "-"}
+                        </span>
                     </div>
                     <div>
-                        <label htmlFor="y-coo">Y:  </label>
-                        <TextField textId='y-coo'/>
+                        <span>Y:  </span>
+                        <span>
+                            {nodeList[selectedNode.selectedNode]? Math.round(nodeList[selectedNode.selectedNode]!.y*100)/100 : "-"}
+                        </span>
                     </div>
                 </div>
             </div>
@@ -58,7 +64,7 @@ function GraphDetails(props: DetailBarProps){
 
     const { nodeList, graph, hashGraph, setRdmGraphOpen} = props;
     const handleChange = (key: "from" | "to") => (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const newFromTo = {...fromTo, [key]: e.target.value};
+        const newFromTo = {...fromTo, [key]: e.target.value == "-"? null : e.target.value};
         setFromTo(newFromTo);
         findShortestPath(graph, nodeList, pathLength, newFromTo, hashGraph)
     };
@@ -85,7 +91,7 @@ function GraphDetails(props: DetailBarProps){
             <div className={styles.answer}>
                 <h3>Camino más corto</h3>
                 <h1>{pathLength.current? `${pathLength.current}u` : "Null"}</h1>
-                <h4>N° caminos: 1</h4>
+                <h4>N° caminos: {pathLength.current? 1 : 0}</h4>
             </div>
             <button 
                 className={styles.randomButton}

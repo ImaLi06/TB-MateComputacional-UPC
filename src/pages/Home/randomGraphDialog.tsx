@@ -8,11 +8,12 @@ interface DialogProps{
     setRdmGraphOpen: (t: boolean)=>void;
     setNodeList: (t: NodeList)=>void;
     graph: React.RefObject<Array<number[]|null>>,
-    hashGraph: React.RefObject<Map<string, Edge|null>>
+    hashGraph: React.RefObject<Map<string, Edge|null>>,
+    setCntNodes: (t: number)=>void
 }
 
 export default function RandomGraphDialog(props: DialogProps) {
-    const {setRdmGraphOpen, setNodeList, graph, hashGraph} = props;
+    const {setRdmGraphOpen, setNodeList, graph, hashGraph, setCntNodes} = props;
 
     const [xMin, setXMin] = useState("-10");
     const [xMax, setXMax] = useState("10");
@@ -79,7 +80,8 @@ export default function RandomGraphDialog(props: DialogProps) {
                 onMouseDown={()=>{
                     generateRandomGraph(
                         Number(xMin), Number(xMax), Number(yMin), Number(yMax), 
-                        Number(cantidadNodos), graph, setNodeList, hashGraph
+                        Number(cantidadNodos), graph, setNodeList, hashGraph,
+                        setCntNodes
                     )
                     setRdmGraphOpen(false)
                 }}

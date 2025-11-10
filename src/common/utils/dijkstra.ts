@@ -15,6 +15,7 @@ export function findShortestPath(
         return;
     }
     const nNodes = graph.current.length;
+    if(nNodes < 8) return;
 
     const queue = new Queue<[number, number]>()
     const adjList = getAdjacencyList(graph.current, nodeList);
