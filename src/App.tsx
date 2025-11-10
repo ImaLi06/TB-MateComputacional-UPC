@@ -38,7 +38,13 @@ function App() {
 
   return (
     <>
-      {rdmGraphOpen && (<RandomGraphDialog setRdmGraphOpen={setRdmGraphOpen}/>)}
+      {rdmGraphOpen && (
+        <RandomGraphDialog 
+          setRdmGraphOpen={setRdmGraphOpen}
+          setNodeList={setNodeList}
+          graph={graph} hashGraph={hashGraph}
+        />
+      )}
       <ToolBar sTool={tool} setTool={setTool}/>
       <SelectedNodeContext value={{selectedNode, setSelectedNode}}>
       <FromToContext value={{fromTo, setFromTo}}>

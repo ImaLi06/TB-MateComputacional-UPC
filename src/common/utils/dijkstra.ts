@@ -1,6 +1,6 @@
 import type { Edge } from "../types/edge";
 import type { Node, NodeList } from "../types/node";
-import { PriorityQueue } from "../types/priorityQueue";
+import { Queue } from "../types/queue";
 import getEdgeKey from "./helpers/getEdgeKey";
 
 export function findShortestPath(
@@ -16,12 +16,12 @@ export function findShortestPath(
     }
     const nNodes = graph.current.length;
 
-    const queue = new PriorityQueue<[number, number]>()
+    const queue = new Queue<[number, number]>()
     const adjList = getAdjacencyList(graph.current, nodeList);
     const path = Array<number>(nNodes).fill(-1);
     const dist = Array<number>(nNodes).fill(-1);
 
-    queue.push(0, [0, fromTo.from]);
+    queue.enqueue([0, fromTo.from]);
     dist[fromTo.from] = 0;
 
     let edgeKey = "";
@@ -39,21 +39,21 @@ export function findShortestPath(
         if(nodeList[i] != null) nodeList[i]!.label = null;
     }
     //
-
+    let iteration = 1;
     while(!queue.isEmpty()){
-        const cPair = queue.pop();
+        const cPair = queue.dequeue()!;
 
         for(const [ind, val] of adjList[cPair[1]]){
             if(dist[ind] > dist[cPair[1]]+val || dist[ind] == -1){
                 dist[ind] = dist[cPair[1]]+val;
                 path[ind] = cPair[1];
-                queue.push(dist[ind], [dist[ind], ind]);
+                queue.enqueue([dist[ind], ind]);
+
+                nodeList[ind]!.label = `[${Number(path[ind]+1)}, ${Math.round(dist[ind]*100)/100}] (${iteration})`;
             }
         }
-    }
 
-    for(let i = 0; i < path.length; i++){
-        nodeList[i]!.label = `[${dist[i] == -1 ? '-' : (Math.round(dist[i]*100)/100)}, ${path[i] == -1 ? '-' : path[i]+1}]`;
+        iteration++;
     }
 
     let rInd = fromTo.to;

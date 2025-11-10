@@ -1,12 +1,18 @@
 import { useState } from "react";
 import styles from "./randomGraphDialog.module.css"
+import generateRandomGraph from "../../common/utils/generateRandomGraph";
+import type { NodeList } from "../../common/types/node";
+import type { Edge } from "../../common/types/edge";
 
 interface DialogProps{
     setRdmGraphOpen: (t: boolean)=>void;
+    setNodeList: (t: NodeList)=>void;
+    graph: React.RefObject<Array<number[]|null>>,
+    hashGraph: React.RefObject<Map<string, Edge|null>>
 }
 
 export default function RandomGraphDialog(props: DialogProps) {
-    const {setRdmGraphOpen} = props;
+    const {setRdmGraphOpen, setNodeList, graph, hashGraph} = props;
 
     const [xMin, setXMin] = useState("-10");
     const [xMax, setXMax] = useState("10");
@@ -68,7 +74,16 @@ export default function RandomGraphDialog(props: DialogProps) {
                 className={`${styles.button} ${styles.cancelar}`}
                 onMouseDown={()=>setRdmGraphOpen(false)}
             >Cancelar</button>
-            <button className={`${styles.button} ${styles.generar}`}>Generar</button>
+            <button 
+                className={`${styles.button} ${styles.generar}`}
+                onMouseDown={()=>{
+                    generateRandomGraph(
+                        Number(xMin), Number(xMax), Number(yMin), Number(yMax), 
+                        Number(cantidadNodos), graph, setNodeList, hashGraph
+                    )
+                    setRdmGraphOpen(false)
+                }}
+            >Generar</button>
         </div>
       </div>
     </>

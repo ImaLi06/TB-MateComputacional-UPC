@@ -1,7 +1,36 @@
+import type { Edge } from "../types/edge";
+import type { Node, NodeList } from "../types/node";
+import getEdgeKey from "./helpers/getEdgeKey";
+
 export default function generateRandomGraph(
     xMin: number, xMax: number,
     yMin: number, yMax: number,
-    nNodes: number
+    nNodes: number, graph: React.RefObject<Array<number[]|null>>,
+    setNodeLIst: (t: NodeList)=>void, 
+    hashGraph: React.RefObject<Map<string, Edge|null>>
 ){
-    
+    graph.current = [];
+    const newNodeList: NodeList = [];
+    for(let i = 0; i < nNodes; i++){
+        const rndX = randomInt(xMin, xMax);
+        const rndy = randomInt(yMin, yMax);
+        const rndNode: Node = {x: rndX, y: rndy, label: null, r: 10};
+        newNodeList.push(rndNode);
+        graph.current.push([]);
+
+        const rndEdge = randomInt(0, 2);
+        for(let j = 0; j < rndEdge; j++){
+            const rndJ = randomInt(0, nNodes-1);
+            if(rndJ == i) continue;
+            const key = getEdgeKey(i, rndJ);
+            hashGraph.current.set(key, {pA: i, pB: rndJ, undirected: false, selected: false})
+            graph.current[i]!.push(rndJ)
+        }
+    }
+
+    setNodeLIst(newNodeList);
+}
+
+function randomInt(min: number, max: number) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
 }

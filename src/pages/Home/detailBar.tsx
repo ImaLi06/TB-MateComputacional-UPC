@@ -85,7 +85,7 @@ function GraphDetails(props: DetailBarProps){
             <div className={styles.answer}>
                 <h3>Camino más corto</h3>
                 <h1>{pathLength.current? `${pathLength.current}u` : "Null"}</h1>
-                <h4>N° caminos: 2</h4>
+                <h4>N° caminos: 1</h4>
             </div>
             <button 
                 className={styles.randomButton}
