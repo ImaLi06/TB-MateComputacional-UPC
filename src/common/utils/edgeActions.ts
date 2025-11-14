@@ -34,7 +34,7 @@ export function buildEdge(context: ToolContext){
 
 export function deactivateEdgeBuilding(context: ToolContext){
     const {isDraggin, setTempEdge, nodeList, tempEdge, plane, graph, hashGraph, 
-        pathLenght, fromTo, step, maxStep, setStep
+        pathLenght, fromTo, step, maxStep, setStep, setNPath
     } = context;
     if(tempEdge == null) return;
 
@@ -79,7 +79,7 @@ export function deactivateEdgeBuilding(context: ToolContext){
         } else{
             hashGraph.current.set(edgeKey, {pA: from, pB: to, selected: false, undirected: false});
         }
-        findShortestPath(graph, nodeList, pathLenght, fromTo, hashGraph, false, step, setStep, maxStep);
+        findShortestPath(graph, nodeList, pathLenght, fromTo, hashGraph, false, step, setStep, maxStep, setNPath);
     }
     setTempEdge(null);
 }

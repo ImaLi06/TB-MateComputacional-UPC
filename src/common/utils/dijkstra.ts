@@ -12,7 +12,8 @@ export function findShortestPath(
     steps: boolean,
     cStep: number,
     setStep: (t: number)=>void,
-    maxStep:  React.RefObject<number>
+    maxStep:  React.RefObject<number>,
+    setNPaths: (t: number)=>void
 ){
     if(fromTo.from == null || fromTo.to == null){
         pathLength.current = null;
@@ -82,8 +83,10 @@ export function findShortestPath(
     const aux = new Queue<number>();
     let completePath = false;
     aux.enqueue(fromTo.to);
+    let auxNPath = 1;
     while(!aux.isEmpty()){
         const cNode = aux.dequeue()!;
+        if(cNode != fromTo.from)auxNPath *= path[cNode].length
         if(cNode == fromTo.from) completePath = true;
         for(let i = 0; i < path[cNode].length; i++){
             edgeKey = getEdgeKey(path[cNode][i], cNode);
@@ -96,7 +99,6 @@ export function findShortestPath(
                 auxEdge = hashGraph.current.get(edgeKey)!;
                 hashGraph.current.set(edgeKey, {...auxEdge, selected: true});
             }
-        
             aux.enqueue(path[cNode][i])
         }
     }
@@ -104,6 +106,7 @@ export function findShortestPath(
     if(completePath){
         pathLength.current = Math.round(dist[fromTo.to]*100)/100
         nodeList[fromTo.from]!.label = "[0,-]";
+        setNPaths(auxNPath);
     }
     else {
         pathLength.current = null

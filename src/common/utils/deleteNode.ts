@@ -8,7 +8,7 @@ export default function deleteNode(
     context: ToolContext
 ){
     const {setNodeList, nodeList, plane, setSelectedNode, e, selectedNode, graph, hashGraph, fromTo, setFromTo,
-        pathLenght, step, maxStep, setStep
+        pathLenght, step, maxStep, setStep, setNPath
     } = context;
 
     let deleted = false;
@@ -29,7 +29,7 @@ export default function deleteNode(
     })
 
     findShortestPath(graph, newNodeList, pathLenght, {from: newFrom, to: newTo}, 
-        hashGraph, false, step, setStep, maxStep
+        hashGraph, false, step, setStep, maxStep, setNPath
     );
 
     setNodeList(newNodeList);

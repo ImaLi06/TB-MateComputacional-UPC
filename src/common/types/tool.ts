@@ -43,5 +43,6 @@ export interface ToolContext{
     setCntNodes: (t: number)=>void;
     step: number,
     setStep: (t: number)=>void,
-    maxStep: React.RefObject<number>
+    maxStep: React.RefObject<number>,
+    setNPath: (t: number)=>void
 }

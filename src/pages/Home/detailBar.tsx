@@ -17,7 +17,9 @@ interface DetailBarProps{
     cntNodes: number;
     maxStep: React.RefObject<number>,
     step: number,
-    setStep: (t: number)=>void
+    setStep: (t: number)=>void,
+    setNPath: (t: number)=>void,
+    nPath: number
 }
 
 export default function DetailBar(props: DetailBarProps){
@@ -66,11 +68,13 @@ function GraphDetails(props: DetailBarProps){
     const context = useContext(FromToContext);
     const { fromTo, setFromTo } = context;
 
-    const { nodeList, graph, hashGraph, setRdmGraphOpen, step, maxStep, setStep} = props;
+    const { nodeList, graph, hashGraph, setRdmGraphOpen, step, maxStep, 
+        setStep, nPath, setNPath
+    } = props;
     const handleChange = (key: "from" | "to") => (e: React.ChangeEvent<HTMLSelectElement>) => {
         const newFromTo = {...fromTo, [key]: e.target.value == "-"? null : e.target.value};
         setFromTo(newFromTo);
-        findShortestPath(graph, nodeList, pathLength, newFromTo, hashGraph, false, step, setStep, maxStep)
+        findShortestPath(graph, nodeList, pathLength, newFromTo, hashGraph, false, step, setStep, maxStep, setNPath)
     };
 
     return(
@@ -95,7 +99,7 @@ function GraphDetails(props: DetailBarProps){
             <div className={styles.answer}>
                 <h3>Camino más corto</h3>
                 <h1>{pathLength.current? `${pathLength.current}u` : "Null"}</h1>
-                <h4>N° caminos: {pathLength.current? 1 : 0}</h4>
+                <h4>N° caminos: {nPath}</h4>
             </div>
             <button 
                 className={styles.randomButton}
@@ -104,11 +108,13 @@ function GraphDetails(props: DetailBarProps){
             <div className={styles.rows}>
                 <FaArrowLeft className={styles.arrowButton} onMouseDown={()=>{
                     setStep(Math.max(step-1, 1));
-                    findShortestPath(graph, nodeList, pathLength, fromTo, hashGraph, true, Math.max(step-1, 1), setStep, maxStep)
+                    findShortestPath(graph, nodeList, pathLength, fromTo, hashGraph, true, Math.max(step-1, 1), setStep, maxStep, setNPath)
                 }}/>
                 <FaArrowRight className={styles.arrowButton} onMouseDown={()=>{
                     setStep(Math.min(step+1, maxStep.current));
-                    findShortestPath(graph, nodeList, pathLength, fromTo, hashGraph, true, Math.min(step+1, maxStep.current), setStep, maxStep)
+                    findShortestPath(graph, nodeList, pathLength, fromTo, hashGraph, true, Math.min(step+1, maxStep.current), 
+                    setStep, maxStep, setNPath
+                )
                 }}/>
             </div>
         </div>
