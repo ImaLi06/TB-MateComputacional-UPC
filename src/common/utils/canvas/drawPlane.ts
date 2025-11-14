@@ -1,5 +1,5 @@
 import type { Edge } from "../../types/edge";
-import type { Node, NodeList } from "../../types/node";
+import type { NodeList } from "../../types/node";
 import type { Plane } from "../../types/plane";
 import type { TempEdge } from "../../types/tempEdge";
 import drawAxes from "./drawAxes";

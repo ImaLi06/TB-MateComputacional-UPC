@@ -70,7 +70,13 @@ export function deactivateEdgeBuilding(context: ToolContext){
     if(nodeSelected){
         graph.current[from]!.push(to);
         const edgeKey = getEdgeKey(from, to);
-        hashGraph.current.set(edgeKey, {pA: from, pB: to, selected: false, undirected: false});
+        const contEdgeKey = getEdgeKey(to, from);
+        console.log(hashGraph.current.has(contEdgeKey), contEdgeKey);
+        if(hashGraph.current.has(contEdgeKey)){
+            hashGraph.current.set(contEdgeKey, {pA: to, pB: from, selected: false, undirected: true});
+        } else{
+            hashGraph.current.set(edgeKey, {pA: from, pB: to, selected: false, undirected: false});
+        }
         findShortestPath(graph, nodeList, pathLenght, fromTo, hashGraph);
     }
     setTempEdge(null);

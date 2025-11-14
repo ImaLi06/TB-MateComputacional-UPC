@@ -83,6 +83,11 @@ h3{
 .coordinates h3{
     margin: 0 0 8px 0;
 }
+.rows{
+    display: flex;
+    margin: 30px 0 0 0;
+    gap: 20px;
+}
 
 select{
     background-color: white;

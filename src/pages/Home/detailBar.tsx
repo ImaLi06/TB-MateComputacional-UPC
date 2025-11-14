@@ -7,6 +7,7 @@ import type { NodeList } from '../../common/types/node'
 import { PathLenghtContext } from '../../common/contexts/pathLenghtContext'
 import { findShortestPath } from '../../common/utils/dijkstra'
 import type { Edge } from '../../common/types/edge'
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 interface DetailBarProps{
     nodeList: NodeList,
@@ -97,6 +98,10 @@ function GraphDetails(props: DetailBarProps){
                 className={styles.randomButton}
                 onMouseDown={()=>setRdmGraphOpen(true)}
             >Generar aleatoriamente</button>
+            <div className={styles.rows}>
+                <FaArrowLeft/>
+                <FaArrowRight/>
+            </div>
         </div>
     )
 }

@@ -26,13 +26,17 @@ export function findShortestPath(
     dist[fromTo.from] = 0;
 
     let edgeKey = "";
+    let contEdgeKey = "";
+    let auxEdge: Edge;
 
     //RESETEA VALORES
     for(let i = 0; i < graph.current.length; i++){
         if(graph.current[i] == null) continue;
         for(let j = 0; j < graph.current[i]!.length; j++){
             edgeKey = getEdgeKey(i, graph.current[i]![j]);
-            hashGraph.current.set(edgeKey, {pA: i, pB: graph.current[i]![j], undirected: false, selected: false});
+            if(!hashGraph.current.has(edgeKey)) continue;
+            auxEdge = hashGraph.current.get(edgeKey)!;
+            hashGraph.current.set(edgeKey, {...auxEdge, selected: false});
         }
     }
 
@@ -60,7 +64,16 @@ export function findShortestPath(
     let rInd = fromTo.to;
     while(rInd != fromTo.from && path[rInd] != -1){
         edgeKey = getEdgeKey(path[rInd], rInd);
-        hashGraph.current.set(edgeKey, {pA: rInd, pB: rInd, undirected: false, selected: true});
+        contEdgeKey = getEdgeKey(rInd, path[rInd]);
+
+        if(!hashGraph.current.has(edgeKey)){
+            auxEdge = hashGraph.current.get(contEdgeKey)!;
+            hashGraph.current.set(contEdgeKey, {...auxEdge, selected: true});
+        } else{
+            auxEdge = hashGraph.current.get(edgeKey)!;
+            hashGraph.current.set(edgeKey, {...auxEdge, selected: true});
+        }
+        
         rInd = path[rInd];
     }
 

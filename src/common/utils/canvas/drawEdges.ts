@@ -40,18 +40,26 @@ function drawEdge(
     const triYDistance = r * Math.sin(mainAngle);
     const triXDistance = r * Math.cos(mainAngle);
 
+    //Final
     const mainPointX = fCoord.newX + triXDistance;
     const mainPointY = fCoord.newY + triYDistance;
+    //Inicio
+    const mMainPointX = iCoord.newX - triXDistance;
+    const mMainPointY = iCoord.newY - triYDistance;
 
     const len = Math.sqrt(xDistance*xDistance + yDistance*yDistance);
     const unitX = xDistance / len;
     const unitY = yDistance / len;
 
+    //Final
     const lineX = fCoord.newX + unitX * headLength;
     const lineY = fCoord.newY + unitY * headLength;
+    //Inicio
+    const mLineX = iCoord.newX - unitX * headLength;
+    const mLineY = iCoord.newY - unitY * headLength;
 
     const edgeKey = getEdgeKey(from, to);
-
+    if(!hashGraph.has(edgeKey)) return;
 
     if(hashGraph.get(edgeKey)?.selected){
         context.strokeStyle = "#feb226ff";
@@ -62,9 +70,17 @@ function drawEdge(
         context.fillStyle = "#769CD9";
     }
 
+
     context.lineWidth = 8;
     context.beginPath();
-    context.moveTo(iCoord.newX, iCoord.newY);
+
+    const edgeUndirected = hashGraph.get(edgeKey)?.undirected;
+    if(edgeUndirected){
+        context.moveTo(mLineX, mLineY);
+    } else{
+        context.moveTo(iCoord.newX, iCoord.newY);
+    }
+
     context.lineTo(lineX, lineY);
     context.stroke();
 
@@ -80,6 +96,21 @@ function drawEdge(
     );
     context.closePath();
     context.fill();
+
+    if(edgeUndirected){
+        context.beginPath();
+        context.moveTo(mMainPointX, mMainPointY);
+        context.lineTo(
+            mMainPointX - headLength * Math.cos(mainAngle - Math.PI / 6),
+            mMainPointY - headLength * Math.sin(mainAngle - Math.PI / 6)
+        );
+        context.lineTo(
+            mMainPointX - headLength * Math.cos(mainAngle + Math.PI / 6),
+            mMainPointY - headLength * Math.sin(mainAngle + Math.PI / 6)
+        );
+        context.closePath();
+        context.fill();
+    }
 
     const xFrom = nodeList[from]!.x, yFrom = nodeList[from]!.y;
     const xTo = nodeList[to]!.x, yTo = nodeList[to]!.y;
