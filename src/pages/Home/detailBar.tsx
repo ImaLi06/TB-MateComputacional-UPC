@@ -15,6 +15,9 @@ interface DetailBarProps{
     hashGraph: React.RefObject<Map<string, Edge|null>>,
     setRdmGraphOpen: (t: boolean)=>void;
     cntNodes: number;
+    maxStep: React.RefObject<number>,
+    step: number,
+    setStep: (t: number)=>void
 }
 
 export default function DetailBar(props: DetailBarProps){
@@ -63,11 +66,11 @@ function GraphDetails(props: DetailBarProps){
     const context = useContext(FromToContext);
     const { fromTo, setFromTo } = context;
 
-    const { nodeList, graph, hashGraph, setRdmGraphOpen} = props;
+    const { nodeList, graph, hashGraph, setRdmGraphOpen, step, maxStep, setStep} = props;
     const handleChange = (key: "from" | "to") => (e: React.ChangeEvent<HTMLSelectElement>) => {
         const newFromTo = {...fromTo, [key]: e.target.value == "-"? null : e.target.value};
         setFromTo(newFromTo);
-        findShortestPath(graph, nodeList, pathLength, newFromTo, hashGraph)
+        findShortestPath(graph, nodeList, pathLength, newFromTo, hashGraph, false, step, setStep, maxStep)
     };
 
     return(
@@ -99,8 +102,14 @@ function GraphDetails(props: DetailBarProps){
                 onMouseDown={()=>setRdmGraphOpen(true)}
             >Generar aleatoriamente</button>
             <div className={styles.rows}>
-                <FaArrowLeft/>
-                <FaArrowRight/>
+                <FaArrowLeft className={styles.arrowButton} onMouseDown={()=>{
+                    setStep(Math.max(step-1, 1));
+                    findShortestPath(graph, nodeList, pathLength, fromTo, hashGraph, true, Math.max(step-1, 1), setStep, maxStep)
+                }}/>
+                <FaArrowRight className={styles.arrowButton} onMouseDown={()=>{
+                    setStep(Math.min(step+1, maxStep.current));
+                    findShortestPath(graph, nodeList, pathLength, fromTo, hashGraph, true, Math.min(step+1, maxStep.current), setStep, maxStep)
+                }}/>
             </div>
         </div>
     )

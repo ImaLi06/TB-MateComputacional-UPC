@@ -8,7 +8,11 @@ export function findShortestPath(
     nodeList: NodeList,
     pathLength: React.RefObject<number|null>,
     fromTo: {from: number|null, to: number|null},
-    hashGraph: React.RefObject<Map<string, Edge|null>>
+    hashGraph: React.RefObject<Map<string, Edge|null>>,
+    steps: boolean,
+    cStep: number,
+    setStep: (t: number)=>void,
+    maxStep:  React.RefObject<number>
 ){
     if(fromTo.from == null || fromTo.to == null){
         pathLength.current = null;
@@ -66,7 +70,13 @@ export function findShortestPath(
             }
         }
 
+        if(steps && iteration == cStep && iteration < maxStep.current) return;
         iteration++;
+    }
+
+    if(!steps){
+        maxStep.current = iteration-1;
+        setStep(maxStep.current);
     }
 
     const aux = new Queue<number>();

@@ -40,7 +40,7 @@ export function deactivateDrag(context: ToolContext){
 
 export function moveCameraOrNode(context: ToolContext){
     const {isDraggin, e, ePos, selectedNode, nodeList, plane, setNodeList, setPlane, 
-        hashGraph, graph, pathLenght, fromTo} = context;
+        hashGraph, graph, pathLenght, fromTo, step, maxStep, setStep} = context;
 
     if(isDraggin.current == null) return;
 
@@ -53,7 +53,7 @@ export function moveCameraOrNode(context: ToolContext){
             else return val!;
         })
 
-        findShortestPath(graph, newNodeList, pathLenght, fromTo, hashGraph);
+        findShortestPath(graph, newNodeList, pathLenght, fromTo, hashGraph, false, step, setStep, maxStep);
 
         return newNodeList
     }

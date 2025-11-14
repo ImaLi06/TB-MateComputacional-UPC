@@ -24,6 +24,8 @@ function App() {
   const [fromTo, setFromTo] = useState<FromTo>({from:null, to:null});
   const pathLength = useRef<number|null>(null)
   const [tempEdge, setTempEdge] = useState<TempEdge|null>(null);
+  const maxStep = useRef(-1);
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     const handler = (e: WheelEvent) => {
@@ -58,11 +60,13 @@ function App() {
         hashGraph={hashGraph} tempEdge={tempEdge}
         setTempEdge={setTempEdge} setFromTo={setFromTo}
         setCntNodes={setCntNodes} cntNodes={cntNodes}
+        step={step} maxStep={maxStep} setStep={setStep}
         />
         <DetailBar 
         nodeList={nodeList} hashGraph={hashGraph}
         graph={graph} setRdmGraphOpen={setRdmGraphOpen}
-        cntNodes={cntNodes}
+        cntNodes={cntNodes} setStep={setStep}
+        maxStep={maxStep} step={step}
         />
       </PathLenghtContext>
       </FromToContext>

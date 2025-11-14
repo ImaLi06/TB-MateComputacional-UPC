@@ -25,6 +25,9 @@ interface CanvasProps{
     setFromTo: (t: FromTo)=>void;
     cntNodes: number;
     setCntNodes: (t: number)=>void;
+    step: number,
+    setStep: (t: number)=>void,
+    maxStep: React.RefObject<number>
 }
 
 const Canvas = (props: CanvasProps) => {
@@ -34,7 +37,7 @@ const Canvas = (props: CanvasProps) => {
 
     const {
         nodeList, setNodeList, toolInd, plane, setPlane, graph, hashGraph, tempEdge, 
-        setTempEdge, setFromTo, setCntNodes, cntNodes
+        setTempEdge, setFromTo, setCntNodes, cntNodes, step, setStep, maxStep
     } = props; 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const isDragging = useRef<draggedObj>(null)
@@ -53,7 +56,9 @@ const Canvas = (props: CanvasProps) => {
         fromTo: fromTo.fromTo,
         setFromTo: setFromTo,
         setCntNodes: setCntNodes,
-        cntNodes: cntNodes
+        cntNodes: cntNodes,
+        step: step, setStep: setStep,
+        maxStep: maxStep
     }
 
     const handleClick = () => {

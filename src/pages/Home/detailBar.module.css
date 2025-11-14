@@ -89,6 +89,10 @@ h3{
     gap: 20px;
 }
 
+.arrowButton{
+    cursor: pointer;
+}
+
 select{
     background-color: white;
     border-radius: 3px;
