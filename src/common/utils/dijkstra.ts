@@ -57,9 +57,9 @@ export function findShortestPath(
             if(dist[ind] >= dist[cPair[1]]+val){
 
                 if(dist[ind] == dist[cPair[1]]+val){
-                    path[ind].push(cPair[1]);
+                    path[ind].push(Number(cPair[1]));
                 } else{
-                    path[ind] = [cPair[1]];
+                    path[ind] = [Number(cPair[1])];
                     nodeList[ind]!.label = "";
                 }
 
@@ -84,9 +84,14 @@ export function findShortestPath(
     let completePath = false;
     aux.enqueue(fromTo.to);
     let auxNPath = 1;
+    const vis = Array<boolean>(nNodes).fill(false);
     while(!aux.isEmpty()){
         const cNode = aux.dequeue()!;
-        if(cNode != fromTo.from)auxNPath *= path[cNode].length
+        if(cNode != fromTo.from && !vis[cNode]){
+            const uniqueCount = new Set(path[cNode]).size;
+            auxNPath *= uniqueCount
+            vis[cNode] = true;
+        }
         if(cNode == fromTo.from) completePath = true;
         for(let i = 0; i < path[cNode].length; i++){
             edgeKey = getEdgeKey(path[cNode][i], cNode);
