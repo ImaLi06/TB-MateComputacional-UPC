@@ -67,6 +67,7 @@ export default function RandomGraphDialog(props: DialogProps) {
                 id="nNodos"
                 type="number" className={`${styles.input}`}
                 value={cantidadNodos} 
+                min={8} max={16}
                 onChange={(e) => setCantidadNodos(e.target.value)}
             />
         </div>

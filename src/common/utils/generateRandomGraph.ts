@@ -24,8 +24,14 @@ export default function generateRandomGraph(
             const rndJ = randomInt(0, nNodes-1);
             if(rndJ == i) continue;
             const key = getEdgeKey(i, rndJ);
-            hashGraph.current.set(key, {pA: i, pB: rndJ, undirected: false, selected: false})
+            const conKey = getEdgeKey(rndJ, i);
             graph.current[i]!.push(rndJ)
+
+            if(hashGraph.current.has(conKey)){
+                hashGraph.current.set(conKey, {pA: rndJ, pB: i, undirected: true, selected: false})
+            } else{
+                hashGraph.current.set(key, {pA: i, pB: rndJ, undirected: false, selected: false})
+            }
         }
     }
 

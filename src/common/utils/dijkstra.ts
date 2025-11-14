@@ -110,6 +110,7 @@ export function findShortestPath(
     }
     else {
         pathLength.current = null
+        setNPaths(0);
     }
 }
 
