@@ -1,69 +1,35 @@
-# React + TypeScript + Vite
+# Camino más corto en grafos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Trabajo de Matemática Computacional (UPC). Es una aplicación web para dibujar un grafo sobre un plano cartesiano y encontrar el camino más corto entre dos nodos. El peso de cada arista es la distancia entre los nodos que conecta.
 
-Currently, two official plugins are available:
+## Cómo ejecutarlo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Necesitas Node.js 20.19 o superior (o 22.12 en adelante).
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Cómo usarlo
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+La barra de herramientas tiene cuatro opciones:
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Cursor:** selecciona y mueve nodos, o arrastra el plano. El zoom es con la rueda del mouse.
+- **Agregar nodo:** haz clic en el plano (máximo 16 nodos).
+- **Agregar arista:** arrastra de un nodo a otro. Las aristas son dirigidas; para que vaya en ambos sentidos, crea también la inversa.
+- **Eliminar:** haz clic en un nodo para borrarlo junto con sus aristas.
+
+También puedes usar **Generar aleatoriamente** para crear un grafo de 8 a 16 nodos.
+
+Para calcular el camino, elige el nodo de **Inicio** y el **Final** en el panel de detalles. Se muestran la distancia, la cantidad de caminos más cortos y el recorrido resaltado en el grafo. Con las flechas puedes ver el algoritmo paso a paso.
+
+El cálculo solo funciona con grafos de 8 nodos o más.
+
+## Etiquetas de los nodos
+
+Cada nodo muestra etiquetas con la forma `[anterior, distancia] (iteración)`: el nodo desde el que se llega, la distancia acumulada desde el inicio y la iteración en que se calculó.
+
+## Tecnologías
+
+React, TypeScript, Vite y Canvas. El algoritmo está en `src/common/utils/dijkstra.ts`.
