@@ -2,6 +2,8 @@
 
 Trabajo de Matemática Computacional (UPC). Es una aplicación web para dibujar un grafo sobre un plano cartesiano y encontrar el camino más corto entre dos nodos. El peso de cada arista es la distancia entre los nodos que conecta.
 
+![Grafo con el camino más corto resaltado](docs/captura.png)
+
 ## Cómo ejecutarlo
 
 Necesitas Node.js 20.19 o superior (o 22.12 en adelante).
